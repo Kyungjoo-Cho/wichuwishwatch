@@ -3358,8 +3358,8 @@ maxHeight: fullscreen ? "85vh" : "90vh",
 
     c
     // 최종 PNG 이름표의 정확한 중앙
-    const nameCenterX = 556 * factor;
-    const nameCenterY = 813 * factor;
+    const nameCenterX = 571 * factor;
+const nameCenterY = 834 * factor;
 
     // 실제 글자 높이를 측정해 시각적으로 중앙 정렬
     const metrics = ctx.measureText(nickname);
