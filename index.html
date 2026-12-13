@@ -1,120 +1,558 @@
+
 <!DOCTYPE html>
 <html lang="ko">
+
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>WICHU WISH WATCH</title>
-  <link rel="stylesheet" href="assets/css/style.css">
-  <style>
-  /* 로딩 중에는 게임 화면 숨기기 */
-  .site-wrap {
-    visibility: hidden;
-  }
 
-  /* 로딩 화면 기본 표시 */
-  #loadingScreen {
-    position: fixed;
-    inset: 0;
-    z-index: 9999;
-  }
-</style>
-</head>
-<body>
-	<!-- 첫 번째 로딩 화면 -->
-<div class="loading-screen" id="loadingScreen">
-
-  <img
-    src="assets/images/logo-title.png"
-    alt="WICHU WISH WATCH"
-    class="loading-logo"
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
   >
 
-  <div class="loading-bar">
-    <div class="loading-progress"></div>
-  		</div>
-	</div>
+  <title>WICHU WISH WATCH</title>
 
-	<!--다마고치 화면 -->
-  <div class="site-wrap">
+  <!-- 브라우저 탭 아이콘 -->
+  <link rel="icon" href="data:,">
 
+  <!-- ===================================
+       CSS 연결
+  ==================================== -->
+
+  <!-- 다마고치 본체 CSS -->
+  <link
+    rel="stylesheet"
+    href="assets/css/style.css?v=11"
+  >
+
+  <!-- CATCH THE WISH / WISH BEAT CSS -->
+ <link rel="stylesheet" href="assets/css/wishgame.css?v=8">
+
+</head>
+
+<body>
+
+  <!-- ===================================
+       1. 첫 번째 로딩 화면
+  ==================================== -->
+
+  <div
+    class="loading-screen"
+    id="loadingScreen"
+  >
+
+    <img
+      src="assets/images/logo-title.png"
+      alt="WICHU WISH WATCH"
+      class="loading-logo"
+    >
+
+    <div class="loading-bar">
+      <div class="loading-progress"></div>
+    </div>
+
+  </div>
+
+
+  <!-- ===================================
+       2. 오류 안내 화면
+  ==================================== -->
+
+  <div
+    id="bootError"
+    hidden
+    role="alert"
+    style="
+      position: fixed;
+      bottom: 12px;
+      left: 12px;
+      right: 12px;
+      z-index: 10000;
+      background: white;
+      padding: 12px;
+      color: #333;
+    "
+  >
+    게임을 시작하지 못했습니다.
+    JavaScript 파일 경로를 확인해 주세요.
+  </div>
+
+
+  <!-- ===================================
+       3. 다마고치 전체 화면
+  ==================================== -->
+
+  <div
+    class="site-wrap"
+    id="siteWrap"
+    hidden
+  >
 
     <main class="game-page">
+
       <section class="device-area">
 
-        <div class="device" id="device">
+        <div
+          class="device"
+          id="device"
+        >
+
+          <!-- 다마고치 본체 -->
+
           <img
             src="assets/images/device-shell.png"
-            alt="WICHU WISH WATCH device"
+            alt="WICHU WISH WATCH"
             class="device-shell"
           >
 
- 
-<div class="screen-area" id="screenArea">
 
-  <!-- WELCOME 화면 -->
-  <div class="welcome-screen" id="welcomeScreen">
+          <!-- ===================================
+               4. 다마고치 디스플레이
+          ==================================== -->
 
-    <div class="welcome-sequence">
-
-      <!-- 타이핑 효과: WELCOME! -->
-      <div class="welcome-type-wrap">
-        <div class="welcome-type-mask" id="welcomeTypeMask">
-          <img
-            src="assets/images/text-welcome.png"
-            alt="Welcome!"
-            class="welcome-image"
+          <div
+            class="screen-area"
+            id="screenArea"
           >
-        </div>
-      </div>
-
-      <!-- 한 번에 등장: BE MY WISH -->
-      <div class="wish-message" id="wishMessage" hidden>
-        <img
-          src="assets/images/text-be-my-wish.png"
-          alt="BE MY WISH and MAKE a WISH"
-          class="wish-image"
-        >
-      </div>
-
-    </div>
-  </div>
-
-  <!-- 위츄 이름 짓기 화면 -->
-  <div class="name-screen" id="nameScreen" hidden>
-
-    <div class="name-title">
-      Name your<br>WICHU!
-    </div>
-
-    <input
-      type="text"
-      id="wichuName"
-      placeholder="WICHU NAME"
-      aria-label="위츄 이름"
-      autocomplete="off"
-    >
-
-    <button type="button" id="startButton">
-      START
-    </button>
-
-  </div>
-
-</div>
 
 
+            <!-- ===================================
+                 5. WELCOME 화면
+            ==================================== -->
 
-          <!-- 버튼 클릭 영역 -->
-          <button class="device-button button-a" id="buttonA" aria-label="왼쪽 버튼 A"></button>
-          <button class="device-button button-b" id="buttonB" aria-label="가운데 버튼 B"></button>
-          <button class="device-button button-c" id="buttonC" aria-label="오른쪽 버튼 C"></button>
+            <div
+              class="welcome-screen"
+              id="welcomeScreen"
+              hidden
+            >
+
+              <div class="welcome-sequence">
+
+                <div class="welcome-type-wrap">
+
+                  <div
+                    class="welcome-type-mask"
+                    id="welcomeTypeMask"
+                  >
+
+                    <img
+                      src="assets/images/text-welcome.png"
+                      alt="Welcome!"
+                      class="welcome-image"
+                    >
+
+                  </div>
+
+                </div>
+
+
+                <!-- 두 번째 환영 문구 -->
+
+                <div
+                  class="wish-message"
+                  id="wishMessage"
+                  hidden
+                >
+
+                  <img
+                    src="assets/images/text-be-my-wish.png"
+                    alt="BE MY WISH and MAKE a WISH"
+                    class="wish-image"
+                  >
+
+                </div>
+
+              </div>
+
+            </div>
+
+
+            <!-- ===================================
+                 6. 위츄 이름 짓기
+            ==================================== -->
+
+            <div
+              class="name-screen"
+              id="nameScreen"
+              hidden
+            >
+
+              <div class="name-title">
+                Name your<br>
+                WICHU!
+              </div>
+
+              <input
+                type="text"
+                id="wichuName"
+                placeholder="WICHU NAME"
+                aria-label="위츄 이름"
+                autocomplete="off"
+                spellcheck="false"
+              >
+
+              <button
+                type="button"
+                id="startButton"
+              >
+                START
+              </button>
+
+            </div>
+
+
+            <!-- ===================================
+                 7. ROOM 화면
+            ==================================== -->
+
+            <div
+              class="room-screen"
+              id="roomScreen"
+              hidden
+            >
+
+              <!-- ROOM 배경 -->
+
+              <img
+                src="assets/images/room/room-bg.png"
+                class="room-background"
+                alt=""
+              >
+
+
+              <!-- 기본 제공 러그 -->
+
+              <img
+                src="assets/images/room/room-rug.png"
+                class="room-furniture room-rug"
+                id="roomRug"
+                alt=""
+              >
+
+
+              <!-- SHOP 구매: 액자 -->
+
+              <img
+                src="assets/images/room/room-frame.png"
+                class="room-furniture room-frame"
+                id="roomFrame"
+                alt=""
+                hidden
+              >
+
+
+              <!-- SHOP 구매: 침대 -->
+
+              <img
+                src="assets/images/room/room-bed.png"
+                class="room-furniture room-bed"
+                id="roomBed"
+                alt=""
+                hidden
+              >
+
+
+              <!-- 기본 제공 서랍장 -->
+
+              <img
+                src="assets/images/room/room-drawer.png"
+                class="room-furniture room-drawer"
+                id="roomDrawer"
+                alt=""
+              >
+
+
+              <!-- SHOP 구매: 램프 -->
+
+              <img
+                src="assets/images/room/room-lamp.png"
+                class="room-furniture room-lamp"
+                id="roomLamp"
+                alt=""
+                hidden
+              >
+
+
+              <!-- 위츄 캐릭터 -->
+
+              <img
+                src="assets/images/character/wichu-default.png"
+                class="room-character"
+                id="roomCharacter"
+                alt="WICHU"
+              >
+
+              <!--
+                위츄 첫 인사 말풍선은
+                script.js에서 자동 생성
+              -->
+
+            </div>
+
+
+            <!-- ===================================
+                 8. GARDEN 화면
+            ==================================== -->
+
+            <div
+              class="garden-screen"
+              id="gardenScreen"
+              hidden
+            >
+
+              <!-- 정원 배경 -->
+
+              <img
+                src="assets/images/garden/garden-bg.png"
+                class="garden-background"
+                alt=""
+              >
+
+
+              <!-- 정원 위츄 -->
+
+              <img
+                src="assets/images/character/wichu-default.png"
+                class="garden-character"
+                alt="WICHU"
+              >
+
+
+              <!--
+                하트똥:
+                첫 GARDEN 입장에서는 없음
+
+                미니게임 완료 후 JavaScript에서
+                랜덤 5~6개 생성
+              -->
+
+              <div
+                id="poopLayer"
+                class="poop-layer"
+              ></div>
+
+
+              <!-- SHOP에서 구매하는 빗자루 -->
+
+              <img
+                src="assets/images/garden/garden-broom.png"
+                id="gardenBroom"
+                class="garden-broom"
+                alt="청소용 빗자루"
+                draggable="false"
+                hidden
+              >
+
+
+              <!-- GARDEN 안내 메시지 -->
+
+              <div
+                id="gardenMessage"
+                class="garden-message"
+                role="status"
+                hidden
+              ></div>
+
+              <!--
+                빗자루 DRAG 안내는
+                script.js에서 자동 생성
+              -->
+
+            </div>
+
+
+            <!-- ===================================
+                 9. ROOM / GARDEN 공통 UI
+            ==================================== -->
+
+            <div
+              id="gameHud"
+              class="game-hud"
+              hidden
+            >
+
+
+              <!-- 왼쪽 상단: 별 개수 -->
+
+              <div class="star-counter">
+
+                <img
+                  src="assets/images/ui/ui-star.png"
+                  alt="별"
+                >
+
+                <span id="starCount">
+                  000
+                </span>
+
+              </div>
+
+
+              <!-- 오른쪽 상단: MENU -->
+
+              <button
+                type="button"
+                id="menuButton"
+                class="hud-button menu-button"
+                aria-label="메뉴 열기"
+                aria-expanded="false"
+              >
+
+                <img
+                  src="assets/images/ui/ui-menu.png"
+                  alt=""
+                >
+
+              </button>
+
+
+              <!-- 왼쪽 하단: IN / OUT -->
+
+              <button
+                type="button"
+                id="inoutButton"
+                class="hud-button inout-button"
+                aria-label="ROOM과 GARDEN 전환"
+              >
+
+                <img
+                  src="assets/images/ui/ui-inout.png"
+                  alt=""
+                >
+
+              </button>
+
+            </div>
+
+
+            <!-- ===================================
+                 10. MENU / SHOP / GAME / EVOLVE
+            ==================================== -->
+
+            <!--
+              SHOP / GAME / EVOLVE 메뉴 내용은
+              script.js에서 자동으로 생성
+            -->
+
+            <div
+              id="menuPanel"
+              class="garden-menu"
+              hidden
+            >
+
+              <div
+                id="panelContent"
+                class="panel-content"
+              ></div>
+
+            </div>
+
+
+            <!-- ===================================
+                 11. ROOM 메시지
+            ==================================== -->
+
+            <div
+              id="roomMessage"
+              class="garden-message"
+              role="status"
+              hidden
+            ></div>
+
+
+            <!-- ===================================
+                 12. 화면 전환 LOADING
+            ==================================== -->
+
+            <div
+              id="sceneLoading"
+              class="scene-loading"
+              hidden
+            >
+
+              <span id="loadingText">
+                LOADING.
+              </span>
+
+            </div>
+
+
+            <!-- ===================================
+                 13. 미니게임 화면
+            ==================================== -->
+
+            <!--
+              CATCH THE WISH 화면은
+              wishgame.js에서 생성
+
+              시작 화면
+              플레이 화면
+              SUCCESS
+              WISH AGAIN
+
+              모두 screenArea 내부에 표시됨
+            -->
+
+          </div>
+
+
+          <!-- ===================================
+               14. 다마고치 물리 버튼
+          ==================================== -->
+
+          <!-- A : 이전 / 왼쪽 -->
+
+          <button
+            type="button"
+            class="device-button button-a"
+            id="buttonA"
+            aria-label="왼쪽 버튼 A"
+          ></button>
+
+
+          <!-- B : 메뉴 / 선택 -->
+
+          <button
+            type="button"
+            class="device-button button-b"
+            id="buttonB"
+            aria-label="가운데 버튼 B"
+          ></button>
+
+
+          <!-- C : 다음 / 오른쪽 -->
+
+          <button
+            type="button"
+            class="device-button button-c"
+            id="buttonC"
+            aria-label="오른쪽 버튼 C"
+          ></button>
+
         </div>
 
       </section>
+
     </main>
 
   </div>
 
-  <script src="assets/js/script.js"></script>
+
+  <!-- ===================================
+       15. JavaScript 연결
+  ==================================== -->
+
+  <!-- 기존 다마고치 본체 기능 -->
+
+  <script
+    src="assets/js/script.js?v=61"
+  ></script>
+
+  <!-- CATCH THE WISH / WISH BEAT -->
+
+  <script
+    src="assets/js/wishgame.js?v=61"
+  ></script>
+
 </body>
 </html>

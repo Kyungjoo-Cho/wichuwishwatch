@@ -1,10 +1,21 @@
+
+/* ==========================================
+   WICHU WISH WATCH
+   STYLE VERSION 7 - MENU FIX
+========================================== */
+
+/* ==========================================
+   1. 기본 설정
+========================================== */
+
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
-html, body {
+html,
+body {
   width: 100%;
   min-height: 100%;
 }
@@ -12,36 +23,62 @@ html, body {
 body {
   font-family: Arial, sans-serif;
   color: #333;
-  background-image: url("../images/site-bg-desktop.png");
+
+  background-image:
+    url("../images/site-bg-desktop.png");
+
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
   background-attachment: fixed;
 }
 
+[hidden] {
+  display: none !important;
+}
+
+/* ==========================================
+   2. 픽셀 폰트
+========================================== */
+
+@font-face {
+  font-family: "WichuPixel";
+
+  src:
+    url("../fonts/fs-pixel-sans-unicode-regular.ttf")
+    format("truetype");
+
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "WichuKorean";
+
+  src:
+    url("../fonts/Galmuri9.ttf")
+    format("truetype");
+
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* ==========================================
+   3. 사이트 전체 구조
+========================================== */
+
 .site-wrap {
   min-height: 100vh;
+
   display: flex;
   flex-direction: column;
+
   padding: 20px 16px 32px;
-}
-
-.site-header {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding-top: 8px;
-  padding-bottom: 16px;
-}
-
-.site-logo {
-  width: min(92vw, 760px);
-  height: auto;
-  display: block;
 }
 
 .game-page {
   flex: 1;
+
   display: flex;
   justify-content: center;
   align-items: center;
@@ -49,6 +86,7 @@ body {
 
 .device-area {
   width: 100%;
+
   display: flex;
   justify-content: center;
   align-items: flex-start;
@@ -56,17 +94,23 @@ body {
 
 .device {
   position: relative;
+
   width: min(84vw, 600px);
+
   aspect-ratio: 1723 / 2048;
 }
 
 .device-shell {
+  display: block;
+
   width: 100%;
   height: auto;
-  display: block;
 }
 
-/* 스크린 영역 */
+/* ==========================================
+   4. 다마고치 화면
+========================================== */
+
 .screen-area {
   position: absolute;
 
@@ -77,163 +121,113 @@ body {
   height: 36.5%;
 
   overflow: hidden;
+
   border-radius: 5%;
+
+  background-color: #fcf6fa;
 }
 
-.screen-placeholder {
-  width: 100%;
-  height: 100%;
-  background-image: url("../images/site-bg-desktop.png");
-  background-size: cover;
-  background-position: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 16px;
-}
+/* ==========================================
+   5. 물리 A / B / C 버튼
+========================================== */
 
-.screen-label {
-  font-size: 1rem;
-  font-weight: bold;
-  letter-spacing: 0.08em;
-  color: #7f6380;
-  margin-bottom: 8px;
-}
-
-.screen-sub {
-  font-size: 0.8rem;
-  line-height: 1.4;
-  color: #7f6380;
-}
-
-/* 버튼 클릭 영역 */
 .device-button {
   position: absolute;
+
   width: 12%;
   aspect-ratio: 1 / 1;
-  border: none;
+
   background: transparent;
-  border-radius: 999px;
+
+  border: none;
+  border-radius: 50%;
+
   cursor: pointer;
 }
 
-.device-button:focus-visible {
-  outline: 3px dashed rgba(255, 255, 255, 0.9);
-  outline-offset: 4px;
-}
-
-/* 버튼 위치 */
 .button-a {
   left: 29.35%;
   top: 76.96%;
+
   transform: translate(-50%, -50%);
 }
 
 .button-b {
   left: 49.87%;
   top: 81.28%;
+
   transform: translate(-50%, -50%);
 }
 
 .button-c {
   left: 70.65%;
   top: 76.96%;
+
   transform: translate(-50%, -50%);
 }
 
-@media (max-width: 768px) {
-  body {
-    background-image: url("../images/site-bg-mobile.png");
-    background-attachment: scroll;
-  }
-
-  .site-wrap {
-    padding: 18px 12px 28px;
-  }
-
-  .site-logo {
-    width: min(92vw, 520px);
-  }
-
-  .game-page {
-  align-items: center;
+button:focus-visible {
+  outline: 2px dashed #d795b6;
+  outline-offset: 2px;
 }
 
-  .device {
-    width: min(86vw, 430px);
-  }
-
- 
-  .screen-placeholder {
-    background-image: url("../images/site-bg-mobile.png");
-    padding: 12px;
-  }
-
-  .screen-label {
-    font-size: 0.8rem;
-  }
-
-  .screen-sub {
-    font-size: 0.68rem;
-  }
-
-  .device-button {
-    width: 13.5%;
-  }
-}
-
-/* =========================
-   LOADING SCREEN
-========================= */
+/* ==========================================
+   6. 첫 번째 LOADING
+========================================== */
 
 .loading-screen {
   position: fixed;
   inset: 0;
+
   width: 100%;
   height: 100dvh;
 
-  background-image: url("../images/site-bg-desktop.png");
-  background-size: cover;
-  background-position: center;
+  z-index: 9999;
 
   display: flex;
   flex-direction: column;
+
   justify-content: center;
   align-items: center;
+
   gap: 20px;
 
-  z-index: 9999;
-  transition: opacity 0.6s ease;
+  background-image:
+    url("../images/site-bg-desktop.png");
+
+  background-size: cover;
+  background-position: center;
+
+  transition: opacity .6s ease;
 }
 
-/* 로딩 화면 전용 타이틀 */
 .loading-logo {
   display: block;
+
   width: min(62vw, 730px);
   height: auto;
-  image-rendering: pixelated;
 }
 
-/* 로딩 바 전체 영역 */
 .loading-bar {
   width: min(56vw, 650px);
   height: 9px;
-  border-radius: 20px;
+
   overflow: hidden;
+
+  border-radius: 20px;
 }
 
-/* 흰색 로딩 바 */
 .loading-progress {
   width: 0%;
   height: 100%;
-  background-color: white;
+
+  background: white;
+
   border-radius: 20px;
+
   animation: loadingFill 3s linear forwards;
 }
 
-/* 로딩 바 채워지는 애니메이션 */
 @keyframes loadingFill {
   from {
     width: 0%;
@@ -244,90 +238,76 @@ body {
   }
 }
 
-/* 로딩 완료 후 사라지는 효과 */
 .loading-screen.fade-out {
   opacity: 0;
   pointer-events: none;
 }
 
-/* 모바일 */
-@media (max-width: 768px) {
-  .loading-screen {
-    background-image: url("../images/site-bg-mobile.png");
-  }
-
-  .loading-logo {
-    width: 80vw;
-  }
-
-  .loading-bar {
-    width: 74vw;
-    height: 7px;
-  }
-}
-
-/* =========================
-   WELCOME & NAME SCREEN
-========================= */
+/* ==========================================
+   7. WELCOME 화면
+========================================== */
 
 .welcome-screen,
 .name-screen {
   position: absolute;
   inset: 0;
+
   width: 100%;
   height: 100%;
+
   background-color: #fff7fb;
+
   color: #ed8ab8;
+
   text-align: center;
 }
 
-
-/* =========================
-   WELCOME IMAGE ANIMATION
-========================= */
-
-/* 환영 화면 */
 .welcome-screen {
+  z-index: 1;
+
   display: flex;
+
   justify-content: center;
   align-items: center;
+
   padding: 12px;
 }
 
-/* 두 이미지의 전체 배치 */
 .welcome-sequence {
   width: 100%;
   height: 100%;
+
   display: flex;
   flex-direction: column;
+
   justify-content: center;
   align-items: center;
+
   gap: 18px;
 }
 
-/* WELCOME 이미지의 표시 크기 */
 .welcome-type-wrap {
   width: 76%;
 }
 
-/* 이미지가 한 글자씩 나타나는 영역 */
 .welcome-type-mask {
   width: 100%;
+
   overflow: hidden;
+
   clip-path: inset(0 100% 0 0);
 }
 
-/* WELCOME PNG */
 .welcome-image {
   display: block;
+
   width: 100%;
   height: auto;
 }
 
-/* 타이핑 애니메이션 */
-
 .welcome-type-mask.is-typing {
-  animation: revealWelcome 1.6s steps(8, end) forwards;
+  animation:
+    revealWelcome 1.6s steps(8, end) forwards;
 }
 
 @keyframes revealWelcome {
@@ -340,167 +320,1713 @@ body {
   }
 }
 
-/* 두 번째 문구 */
 .wish-message {
   display: flex;
+
   justify-content: center;
   align-items: center;
+
   width: 66%;
 }
 
-/* 두 번째 PNG */
 .wish-image {
   display: block;
+
   width: 100%;
   height: auto;
 }
 
-/* hidden이 적용되면 완전히 숨기기 */
-.wish-message[hidden],
-.welcome-screen[hidden],
-.name-screen[hidden] {
-  display: none;
-}
+/* ==========================================
+   8. NAME YOUR WICHU
+========================================== */
 
-
-/* 이름 짓기 화면 */
 .name-screen {
+  z-index: 2;
+
   display: flex;
   flex-direction: column;
+
   justify-content: center;
   align-items: center;
+
   gap: 14px;
+
   padding: 18px 16px;
+
+  background-color: #fff7fb;
+
+  background-image:
+    url("../images/screen-heart-bg.png");
+
+  background-position: center;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
 }
 
-.name-screen[hidden],
-.welcome-screen[hidden] {
-  display: none;
+.name-screen.is-entering {
+  animation: nameFade .4s ease both;
+}
+
+@keyframes nameFade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
 
 .name-title {
   width: 84%;
   min-height: 96px;
+
   padding: 16px 10px;
+
   border: 3px solid #f3a0c7;
   border-radius: 18px;
-  background-color: #fff4fa;
+
+  background: #fff4fa;
+  color: #f29ac0;
+
   font-family: "WichuPixel", sans-serif;
+
   font-size: clamp(22px, 2.8vw, 34px);
   font-weight: normal;
   line-height: 1.55;
-  color: #f29ac0;
+
   display: flex;
-  align-items: center;
+
   justify-content: center;
+  align-items: center;
+
   text-align: center;
 }
 
 #wichuName {
   width: 84%;
   min-width: 0;
+
   height: 52px;
+
   padding: 10px 12px;
-  background: #e8a6c7;
+
   border: 3px solid #f3a0c7;
   border-radius: 10px;
-  outline-color: #ed8ab8;
+
+  background: #e8a6c7;
   color: #fffafc;
-  font-family: "WichuPixel", sans-serif;
+
+  outline-color: #ed8ab8;
+
+  font-family:
+    "WichuPixel",
+    "WichuKorean",
+    sans-serif;
+
   font-size: clamp(18px, 2vw, 26px);
+
   text-align: center;
 }
 
 #wichuName::placeholder {
-  color: rgba(255, 250, 252, 0.78);
+  color: rgba(255, 250, 252, .78);
+
   font-family: "WichuPixel", sans-serif;
+
   font-size: clamp(16px, 1.8vw, 22px);
 }
 
 #startButton {
   width: 58%;
   height: 40px;
+
   padding: 0;
-  background-color: #fff4fa;
+
   border: 3px solid #f3a0c7;
   border-radius: 12px;
+
+  background: #fff4fa;
   color: #f29ac0;
+
   font-family: "WichuPixel", sans-serif;
   font-size: clamp(16px, 1.7vw, 22px);
+
   cursor: pointer;
 }
 
 #startButton:hover {
-  background-color: #ffe2ef;
+  background: #ffe2ef;
 }
 
+/* ==========================================
+   9. ROOM / GARDEN 공통
+========================================== */
 
-/* 이름 짓기 화면 전용 폰트 */
+.room-screen,
+.garden-screen {
+  position: absolute;
+  inset: 0;
 
-@font-face {
-  font-family: "WichuPixel";
-  src: url("../fonts/fs-pixel-sans-unicode-regular.ttf") format("truetype");
-  font-weight: 400;
-  font-style: normal;
+  width: 100%;
+  height: 100%;
+
+  z-index: 3;
+
+  overflow: hidden;
+
+  background: #fcf6fa;
 }
 
-/* 이름 짓기 화면에 폰트 적용 */
-.name-title,
-#wichuName,
-#startButton {
+.room-screen > img,
+.garden-screen > img {
+  position: absolute;
+
+  display: block;
+  height: auto;
+
+  image-rendering: pixelated;
+
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.room-screen > img {
+  pointer-events: none;
+}
+
+/* ==========================================
+   10. ROOM 페이드인
+========================================== */
+
+.room-screen.is-entering {
+  animation: roomFade 1.5s ease-in-out both;
+}
+
+@keyframes roomFade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* ==========================================
+   11. ROOM 배경
+========================================== */
+
+.room-background {
+  left: 0;
+  top: 0;
+
+  width: 100%;
+  height: 100% !important;
+
+  z-index: 1;
+
+  filter: contrast(.45) brightness(1.38);
+}
+
+/* ==========================================
+   12. ROOM 가구
+========================================== */
+
+.room-furniture {
+  z-index: 3;
+
+  opacity: 1;
+
+  filter: contrast(.55) brightness(1.28);
+}
+
+.room-rug {
+  left: 29.3%;
+  top: 73.4%;
+
+  width: 65.3%;
+  z-index: 2;
+}
+
+.room-frame {
+  left: 9.1%;
+  top: 11.1%;
+
+  width: 15.4%;
+}
+
+.room-bed {
+  left: 0%;
+  top: 40.5%;
+
+  width: 36.4%;
+}
+
+.room-drawer {
+  left: 80.6%;
+  top: 51.6%;
+
+  width: 16.7%;
+}
+
+.room-lamp {
+  left: 83.4%;
+  top: 34%;
+
+  width: 13.7%;
+  z-index: 2;
+}
+
+/* ==========================================
+   13. ROOM 위츄
+========================================== */
+
+.room-character {
+  left: 37.3%;
+
+  top: auto;
+  bottom: 10.7%;
+
+  width: 32%;
+  height: auto;
+
+  z-index: 4;
+
+  filter: none;
+}
+
+/* ==========================================
+   14. GARDEN 배경
+========================================== */
+
+.garden-background {
+  left: 0;
+  top: 0;
+
+  width: 100%;
+  height: 100% !important;
+
+  z-index: 1;
+
+  pointer-events: none;
+
+  filter: contrast(.45) brightness(1.38);
+}
+
+.garden-character {
+  left: 33%;
+  bottom: 3%;
+
+  width: 34%;
+
+  z-index: 3;
+
+  pointer-events: none;
+}
+
+/* ==========================================
+   15. 하트똥
+========================================== */
+
+/*
+   시작 화면에서는 비어 있음.
+   JS에서 미니게임 종료 후에만 추가.
+*/
+
+.poop-layer {
+  position: absolute;
+  inset: 0;
+
+  z-index: 4;
+
+  pointer-events: none;
+}
+
+.poop-layer .garden-poop {
+  position: absolute;
+
+  display: block;
+
+  width: 13%;
+  height: auto;
+
+  image-rendering: pixelated;
+
+  pointer-events: none;
+}
+
+.garden-spark {
+  position: absolute;
+
+  color: #d58bae;
+
+  font-size: 20px;
+
+  transform: translate(-50%, -50%);
+
+  animation: cleanSpark .55s ease-out both;
+}
+
+@keyframes cleanSpark {
+  from {
+    opacity: 1;
+
+    transform:
+      translate(-50%, -50%) scale(.8);
+  }
+
+  to {
+    opacity: 0;
+
+    transform:
+      translate(-50%, -90%) scale(1.6);
+  }
+}
+
+/* ==========================================
+   16. 빗자루
+========================================== */
+
+.garden-broom {
+  left: 65%;
+  top: 33%;
+
+  width: 34%;
+
+  z-index: 6;
+
+  cursor: grab;
+  touch-action: none;
+}
+
+.garden-broom.is-dragging {
+  cursor: grabbing;
+}
+
+/* ==========================================
+   17. ROOM / GARDEN 메시지
+========================================== */
+
+.garden-message {
+  position: absolute;
+
+  top: 14%;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  z-index: 14;
+
+  width: max-content;
+  max-width: 86%;
+
+  padding: 8px;
+
+  border: 2px solid #231815;
+
+  background: #fcf6fa;
+  color: #231815;
+
+  font-family:
+    "WichuPixel",
+    "WichuKorean",
+    sans-serif;
+
+  font-size: clamp(10px, 1.7vw, 16px);
+
+  text-align: center;
+
+  pointer-events: none;
+}
+
+/* ==========================================
+   18. 별 / MENU / INOUT
+========================================== */
+
+.game-hud {
+  position: absolute;
+  inset: 0;
+
+  z-index: 10;
+
+  pointer-events: none;
+}
+
+.star-counter {
+  position: absolute;
+
+  left: 4%;
+  top: 3%;
+
+  display: flex;
+  align-items: center;
+
+  gap: 5px;
+
+  color: #231815;
+
+  font-family: "WichuPixel", sans-serif;
+  font-size: clamp(13px, 2.4vw, 24px);
+
+  line-height: 1;
+}
+
+.star-counter img {
+  width: clamp(16px, 2.6vw, 26px);
+  height: auto;
+
+  image-rendering: auto;
+}
+
+.hud-button {
+  position: absolute;
+
+  display: grid;
+  place-items: center;
+
+  width: 11%;
+
+  aspect-ratio: 1 / 1;
+
+  padding: 2px;
+
+  border: none;
+  border-radius: 0;
+
+  background: transparent;
+  box-shadow: none;
+
+  cursor: pointer;
+
+  pointer-events: auto;
+}
+
+.hud-button img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+
+  background: transparent;
+
+  image-rendering: auto;
+}
+
+.menu-button {
+  right: 3%;
+  top: 2%;
+}
+
+.inout-button {
+  left: 3%;
+  bottom: 2%;
+
+  right: auto;
+
+  width: 15%;
+}
+
+/* ==========================================
+   19. 화면 전환 LOADING
+========================================== */
+
+.scene-loading {
+  position: absolute;
+  inset: 0;
+
+  z-index: 20;
+
+  display: grid;
+  place-items: center;
+
+  background: #fcf6fa;
+  color: #231815;
+
+  font-family: "WichuPixel", sans-serif;
+  font-size: clamp(14px, 2.5vw, 25px);
+}
+
+#loadingText {
+  min-width: 10ch;
+
+  text-align: left;
+}
+
+/* ==========================================
+   20. MENU 전체 프레임
+========================================== */
+
+#menuPanel {
+  position: absolute !important;
+
+  left: 4% !important;
+  top: 4% !important;
+  right: 4% !important;
+  bottom: 4% !important;
+
+  width: auto !important;
+  height: auto !important;
+
+  z-index: 15 !important;
+
+  display: block !important;
+
+  margin: 0 !important;
+  padding: 0 !important;
+
+  border: none !important;
+  box-shadow: none !important;
+
+  background-color: transparent !important;
+
+  background-image:
+    url("../images/ui/menu-frame.png") !important;
+
+  background-size: 100% 100% !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+
+  overflow: hidden !important;
+
+  container-type: inline-size;
+}
+
+#menuPanel[hidden] {
+  display: none !important;
+}
+
+/* ==========================================
+   21. 메뉴 내부 영역
+========================================== */
+
+#menuPanel .v7-content {
+  position: absolute !important;
+
+  inset: 10% 10% !important;
+
+  width: auto !important;
+  height: auto !important;
+
+  display: flex !important;
+  flex-direction: column !important;
+
+  align-items: center !important;
+  justify-content: center !important;
+
+  gap: 6px !important;
+
+  padding: 0 !important;
+  margin: 0 !important;
+
+  color: #231815;
+
   font-family: "WichuPixel", sans-serif;
 }
 
+/* 이전 공통 버튼 스타일 충돌 방지 */
 
-/* 이름 짓기 화면 - 하트 패턴 배경 */
-.name-screen {
-  background-color: #fff7fb;
-  background-image: url("../images/screen-heart-bg.png");
-  background-size: 100% 100%;
-  background-position: center;
-  background-repeat: no-repeat;
+#menuPanel button {
+  box-sizing: border-box !important;
+
+  font-family: "WichuPixel", sans-serif !important;
+
+  color: #231815 !important;
+
+  text-shadow: none !important;
+
+  cursor: pointer;
 }
 
-/* 이름 짓기 화면 전환 효과 */
-.name-screen {
-  transition: opacity 0.35s ease;
+/* ==========================================
+   22. 기본 메뉴 영역
+========================================== */
+
+#menuPanel .v7-main {
+  position: relative !important;
+
+  display: flex !important;
+  flex-direction: column !important;
+
+  align-items: center !important;
+  justify-content: center !important;
+
+  width: 100% !important;
+  height: 100% !important;
 }
 
-.name-screen.is-entering {
-  opacity: 0;
+/* ★ SHOP과 GAME 반드시 가로 2열 */
+
+#menuPanel .v7-top {
+  position: relative !important;
+
+  display: grid !important;
+
+  grid-template-columns:
+    minmax(0, 1fr) minmax(0, 1fr) !important;
+
+  grid-template-rows: auto !important;
+
+  width: 100% !important;
+
+  gap: 8px !important;
+
+  align-items: center !important;
+  justify-items: center !important;
+
+  flex-direction: unset !important;
+
+  transition: transform .4s ease;
 }
 
-.name-screen.is-visible {
-  opacity: 1;
+/* 진화 가능하면 위로 이동 */
+
+#menuPanel .v7-main.unlocked .v7-top {
+  transform: translateY(-37%) !important;
+}
+
+/* ==========================================
+   23. SHOP / GAME 아이콘 버튼
+========================================== */
+
+#menuPanel .v7-tile {
+  position: relative !important;
+
+  display: flex !important;
+
+  flex-direction: column !important;
+
+  align-items: center !important;
+  justify-content: center !important;
+
+  width: 100% !important;
+
+  min-width: 0 !important;
+  height: auto !important;
+
+  padding: 5px 1px !important;
+  margin: 0 !important;
+
+  gap: 8px !important;
+
+  border: 1px solid transparent !important;
+  border-radius: 0 !important;
+
+  outline: none;
+
+  background: transparent !important;
+  box-shadow: none !important;
+
+  font-size: 15px !important;
+  line-height: 1.2 !important;
+
+  text-align: center !important;
+}
+
+/* ==========================================
+   24. SHOP / GAME 아이콘 크기
+========================================== */
+
+#menuPanel .v7-tile > img {
+  position: static !important;
+
+  display: block !important;
+
+  width: min(72px, 30cqw) !important;
+  height: min(72px, 30cqw) !important;
+
+  min-width: 0 !important;
+  min-height: 0 !important;
+
+  max-width: 100% !important;
+  max-height: 72px !important;
+
+  padding: 0 !important;
+  margin: 0 auto !important;
+
+  flex: none !important;
+
+  object-fit: contain !important;
+
+  transform: none !important;
+
+  image-rendering: pixelated !important;
+}
+
+/* ==========================================
+   25. SHOP / GAME 글씨
+========================================== */
+
+#menuPanel .v7-tile > span {
+  display: block !important;
+
+  position: static !important;
+
+  width: auto !important;
+  max-width: 100% !important;
+
+  margin: 0 !important;
+  padding: 0 !important;
+
+  color: #231815 !important;
+
+  font-family: "WichuPixel", sans-serif !important;
+
+  font-size: 15px !important;
+  font-weight: bold !important;
+
+  line-height: 1.2 !important;
+  letter-spacing: 0 !important;
+
+  text-align: center !important;
+
+  white-space: nowrap !important;
+
+  text-shadow: none !important;
+}
+
+/* ==========================================
+   26. 선택 표시
+========================================== */
+
+#menuPanel .v7-tile.v7-selected {
+  background: rgba(246, 214, 230, .22) !important;
+
+  border-color: transparent !important;
+  outline: none !important;
+}
+
+/* ==========================================
+   27. 진화 메뉴 슬롯
+========================================== */
+
+#menuPanel .v7-evolve-slot {
+  position: absolute !important;
+
+  left: 50% !important;
+  top: 54% !important;
+
+  transform: translateX(-50%) !important;
+
+  width: 54% !important;
+
+  display: flex !important;
+
+  justify-content: center !important;
+  align-items: center !important;
+}
+
+#menuPanel .v7-evolve-slot .v7-tile {
+  width: 100% !important;
+}
+
+/* ==========================================
+   28. BACK
+========================================== */
+
+#menuPanel .v7-back {
+  position: absolute !important;
+
+  left: 50% !important;
+  bottom: 0 !important;
+
+  transform: translateX(-50%) !important;
+
+  width: auto !important;
+  height: auto !important;
+
+  padding: 4px 9px !important;
+  margin: 0 !important;
+
+  border: 1px solid transparent !important;
+
+  background: transparent !important;
+  box-shadow: none !important;
+
+  color: #231815 !important;
+
+  font-family: "WichuPixel", sans-serif !important;
+
+  font-size: 12px !important;
+  font-weight: bold !important;
+
+  text-align: center !important;
+  white-space: nowrap !important;
+}
+
+/* ==========================================
+   29. SHOP / GAME 화면
+========================================== */
+
+#menuPanel .v7-title {
+  width: 100% !important;
+
+  font-family: "WichuPixel", sans-serif !important;
+
+  font-size: clamp(12px, 5cqw, 17px) !important;
+  font-weight: bold !important;
+
+  line-height: 1.3 !important;
+
+  text-align: center !important;
+}
+
+#menuPanel .v7-options {
+  display: grid !important;
+
+  grid-template-columns:
+    minmax(0, 1fr) minmax(0, 1fr) !important;
+
+  width: 100% !important;
+
+  gap: 4px !important;
+
+  align-items: center !important;
+  justify-items: stretch !important;
+}
+
+#menuPanel .v7-action {
+  position: relative !important;
+
+  display: flex !important;
+
+  flex-direction: column !important;
+
+  justify-content: center !important;
+  align-items: center !important;
+
+  width: 100% !important;
+
+  min-width: 0 !important;
+  min-height: 28px !important;
+
+  margin: 0 !important;
+  padding: 4px 2px !important;
+
+  gap: 3px !important;
+
+  border: 1px solid transparent !important;
+
+  background: transparent !important;
+
+  font-family: "WichuPixel", sans-serif !important;
+
+  font-size: clamp(9px, 3.5cqw, 12px) !important;
+
+  line-height: 1.2 !important;
+
+  text-align: center !important;
+
+  overflow-wrap: anywhere !important;
+}
+
+#menuPanel .v7-action > img {
+  position: static !important;
+
+  display: block !important;
+
+  width: min(43px, 17cqw) !important;
+  height: min(43px, 17cqw) !important;
+
+  max-width: 100% !important;
+
+  object-fit: contain !important;
+
+  image-rendering: pixelated !important;
+}
+
+#menuPanel .v7-action > small {
+  font-size: .8em !important;
+}
+
+#menuPanel .v7-options
+.v7-action:last-child:nth-child(odd) {
+  grid-column: 1 / -1 !important;
+}
+
+#menuPanel .v7-status {
+  width: 100% !important;
+
+  font-family: "WichuPixel", sans-serif !important;
+
+  font-size: clamp(8px, 3cqw, 11px) !important;
+
+  line-height: 1.3 !important;
+
+  text-align: center !important;
+}
+
+/* ==========================================
+   30. EVOLVE 전용 화면
+========================================== */
+
+#menuPanel .v7-evolve-stage {
+  position: relative !important;
+
+  width: 100% !important;
+  height: 100% !important;
+
+  display: flex !important;
+  flex-direction: column !important;
+
+  align-items: center !important;
+  justify-content: center !important;
+
+  gap: 8px !important;
+}
+
+#menuPanel .v7-evolve-big {
+  position: static !important;
+
+  display: block !important;
+
+  width: 90% !important;
+  height: auto !important;
+
+  max-height: 66% !important;
+
+  object-fit: contain !important;
+
+  image-rendering: pixelated !important;
+
+  animation: evolveGrow .75s ease both;
+}
+
+@keyframes evolveGrow {
+  from {
+    opacity: .25;
+    transform: scale(.4);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ==========================================
+   31. GO 버튼
+========================================== */
+
+#menuPanel .v7-go {
+  position: static !important;
+
+  display: block !important;
+
+  width: 52% !important;
+  height: auto !important;
+
+  padding: 3px !important;
+
+  border: 1px solid transparent !important;
+
+  background: transparent !important;
+
+  animation: goAppear .55s .75s both;
+}
+
+#menuPanel .v7-go > img {
+  position: static !important;
+
+  display: block !important;
+
+  width: 100% !important;
+  height: auto !important;
+
+  object-fit: contain !important;
+
+  image-rendering: pixelated !important;
+}
+
+@keyframes goAppear {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#menuPanel .v7-evolve-stage.transforming
+.v7-evolve-big {
+  animation:
+    evolveFlash .35s ease-in-out
+    infinite alternate;
+}
+
+@keyframes evolveFlash {
+  from {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+
+  to {
+    transform: scale(1.12);
+    filter: brightness(1.55);
+  }
+}
+
+/* ==========================================
+   32. 진화 결과
+========================================== */
+
+#menuPanel .v7-result-img {
+  position: static !important;
+
+  display: block !important;
+
+  width: 50% !important;
+  height: auto !important;
+
+  max-height: 45% !important;
+
+  object-fit: contain !important;
+
+  image-rendering: pixelated !important;
+}
+
+/* ==========================================
+   33. 모바일
+========================================== */
+
+@media (max-width: 768px) {
+  body {
+    background-image:
+      url("../images/site-bg-mobile.png");
+
+    background-attachment: scroll;
+  }
+
+  .site-wrap {
+    padding: 18px 12px 28px;
+  }
+
+  .device {
+    width: min(86vw, 430px);
+  }
+
+  .device-button {
+    width: 13.5%;
+  }
+
+  .loading-screen {
+    background-image:
+      url("../images/site-bg-mobile.png");
+  }
+
+  .loading-logo {
+    width: 80vw;
+  }
+
+  .loading-bar {
+    width: 74vw;
+    height: 7px;
+  }
+
+  .name-screen {
+    gap: 8px;
+    padding: 10px;
+  }
+
+  .name-title {
+    min-height: 0;
+
+    padding: 8px 5px;
+
+    font-size: clamp(12px, 3.2vw, 22px);
+  }
+
+  #wichuName {
+    height: 30px;
+
+    padding: 4px;
+
+    font-size: clamp(12px, 3vw, 18px);
+  }
+
+  #wichuName::placeholder {
+    font-size: clamp(10px, 2.8vw, 16px);
+  }
+
+  #startButton {
+    height: 26px;
+
+    font-size: clamp(10px, 2.8vw, 16px);
+  }
+
+  #menuPanel .v7-tile {
+    gap: 5px !important;
+    padding: 3px 1px !important;
+  }
+
+  #menuPanel .v7-tile > span {
+    font-size: clamp(10px, 3vw, 13px) !important;
+  }
 }
 
 
-/* WELCOME → 이름 짓기 화면 전환 */
+/* ===================================
+   MENU 선택 표시 디자인 수정
+=================================== */
 
-.name-screen {
-  z-index: 2;
-  transition: opacity 0.4s ease;
+/* 선택된 메뉴의 사각형 배경 제거 */
+#menuPanel .v7-tile.v7-selected {
+  background: transparent !important;
+  border-color: transparent !important;
+  outline: none !important;
+  box-shadow: none !important;
 }
 
-.name-screen.is-entering {
-  opacity: 0;
+/* 선택된 메뉴의 글씨에만 밑줄 */
+#menuPanel .v7-tile.v7-selected > span {
+  text-decoration: underline !important;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 2px;
 }
 
-.name-screen.is-visible {
-  opacity: 1;
+/* 선택되지 않은 메뉴는 밑줄 없음 */
+#menuPanel .v7-tile:not(.v7-selected) > span {
+  text-decoration: none !important;
+}
+
+/* 다마고치 물리 버튼의 점선 포커스 제거 */
+.device-button:focus,
+.device-button:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* 메뉴 버튼을 마우스로 클릭했을 때 테두리 제거 */
+#menuPanel button:focus {
+  outline: none !important;
 }
 
 
-/* 한글 픽셀 폰트 연결 */
-@font-face {
-  font-family: "WichuKorean";
-  src: url("../fonts/Galmuri9.ttf") format("truetype");
-  font-weight: 400;
-  font-style: normal;
+/* ==========================================
+   WICHU MENU - 글씨 크기 개선
+========================================== */
+
+/* SHOP / GAME 화면 제목 */
+#menuPanel .v7-title {
+  font-size: 19px !important;
+  line-height: 1.3 !important;
+  font-weight: bold !important;
+  text-shadow: none !important;
 }
 
-/* 이름 입력창: 영어 + 한글 */
-#wichuName {
-  font-family: "WichuPixel", "WichuKorean", sans-serif;
+/* 메뉴 안의 상품명 및 게임 이름 */
+#menuPanel .v7-action {
+  font-size: 15px !important;
+  line-height: 1.35 !important;
+  font-weight: bold !important;
+  gap: 5px !important;
+}
+
+/* 상품 가격 및 SOLD OUT 표시 */
+#menuPanel .v7-action > small {
+  font-size: 12px !important;
+  line-height: 1.3 !important;
+}
+
+/* SHOP 하단 별 개수 / ROOM 진행도 */
+#menuPanel .v7-status {
+  font-size: 12px !important;
+  line-height: 1.4 !important;
+}
+
+/* BACK 글씨 */
+#menuPanel .v7-back {
+  font-size: 14px !important;
+}
+
+/* GAME 목록: 긴 게임 이름이 잘리지 않도록
+   CATCH THE WISH / WISH BEAT / BACK
+   세 항목일 때 세로로 한 줄씩 배치 */
+#menuPanel .v7-options:has(
+  > .v7-action:nth-child(3):last-child
+) {
+  grid-template-columns: 1fr !important;
+  gap: 10px !important;
+}
+
+/* GAME 이름 두 줄 허용 */
+#menuPanel .v7-action {
+  white-space: normal !important;
+  overflow-wrap: normal !important;
+  word-break: keep-all !important;
+}
+
+/* 선택 표시 깔끔하게 */
+#menuPanel .v7-action.v7-selected {
+  background: transparent !important;
+  border-color: transparent !important;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* 작은 모바일 화면 */
+@media (max-width: 480px) {
+  #menuPanel .v7-title {
+    font-size: 15px !important;
+  }
+
+  #menuPanel .v7-action {
+    font-size: 12px !important;
+  }
+
+  #menuPanel .v7-action > small,
+  #menuPanel .v7-status {
+    font-size: 10px !important;
+  }
+}
+
+
+/* ==========================================
+   SHOP 전용 간격 및 크기 조정
+========================================== */
+
+/* 상품 4개가 있는 영역 */
+#menuPanel .v7-options:has(
+  > .v7-action:nth-child(5):last-child
+) {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  column-gap: 10px !important;
+  row-gap: 9px !important;
+  align-items: center !important;
+}
+
+/* 상품 하나: 이미지 → 이름 → 가격 */
+#menuPanel .v7-options:has(
+  > .v7-action:nth-child(5):last-child
+) > .v7-action {
+  gap: 2px !important;
+  padding: 2px 1px !important;
+  min-height: 0 !important;
+  line-height: 1.1 !important;
+}
+
+/* 가구 이미지 크기 유지 */
+#menuPanel .v7-options:has(
+  > .v7-action:nth-child(5):last-child
+) > .v7-action > img {
+  width: min(43px, 17cqw) !important;
+  height: min(43px, 17cqw) !important;
+}
+
+/* FRAME / LAMP / BED / BROOM */
+#menuPanel .v7-options:has(
+  > .v7-action:nth-child(5):last-child
+) > .v7-action > span {
+  font-size: 14px !important;
+  line-height: 1.1 !important;
+  margin: 0 !important;
+}
+
+/* 별 가격을 작게 */
+#menuPanel .v7-options:has(
+  > .v7-action:nth-child(5):last-child
+) > .v7-action > small {
+  font-size: 10px !important;
+  line-height: 1 !important;
+  margin-top: 0 !important;
+}
+
+/* SHOP의 BACK 버튼 */
+#menuPanel .v7-options:has(
+  > .v7-action:nth-child(5):last-child
+) > .v7-action:last-child {
+  grid-column: 1 / -1 !important;
+  width: max-content !important;
+  justify-self: center !important;
+  margin-top: 5px !important;
+  padding: 3px 10px !important;
+}
+
+/* ==========================================
+   GAME 선택 화면 - 위계와 간격 수정
+========================================== */
+
+/* 게임 선택 화면만 적용
+   GAME에는 선택 버튼이 3개 있음 */
+#menuPanel .v7-content:has(
+  > .v7-options > .v7-action:nth-child(3):last-child
+) {
+  position: absolute !important;
+  display: block !important;
+}
+
+/* 상단 GAME 제목 */
+#menuPanel .v7-content:has(
+  > .v7-options > .v7-action:nth-child(3):last-child
+) > .v7-title {
+  position: absolute !important;
+  top: 12% !important;
+  left: 0 !important;
+
+  width: 100% !important;
+
+  font-size: 20px !important;
+  line-height: 1.2 !important;
+  text-align: center !important;
+}
+
+/* 중앙 게임 선택 영역 */
+#menuPanel .v7-content:has(
+  > .v7-options > .v7-action:nth-child(3):last-child
+) > .v7-options {
+  position: absolute !important;
+
+  top: 35% !important;
+  bottom: 8% !important;
+  left: 0 !important;
+
+  width: 100% !important;
+
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+
+  gap: 17px !important;
+}
+
+/* 게임 제목 두 개 */
+#menuPanel .v7-content:has(
+  > .v7-options > .v7-action:nth-child(3):last-child
+) .v7-action {
+  width: 100% !important;
+  min-height: 0 !important;
+
+  padding: 3px 0 !important;
+
+  font-size: 16px !important;
+  line-height: 1.3 !important;
+  text-align: center !important;
+
+  white-space: nowrap !important;
+}
+
+/* BACK은 가장 아래로 내리기 */
+#menuPanel .v7-content:has(
+  > .v7-options > .v7-action:nth-child(3):last-child
+) .v7-action:last-child {
+  margin-top: auto !important;
+
+  width: auto !important;
+
+  padding: 3px 12px !important;
+
+  font-size: 13px !important;
+}
+
+/* SHOP 완료 표시 한글 폰트 */
+#menuPanel .v7-action > small {
+  font-family: "WichuPixel", "WichuKorean", sans-serif !important;
+}
+
+
+/* ==========================================
+   GARDEN - DRAG 안내
+========================================== */
+
+#broomHint {
+  position: absolute;
+
+  /* 빗자루 근처 */
+  left: 63%;
+  top: 29%;
+
+  z-index: 8;
+
+  color: #231815;
+
+  font-family: "WichuPixel", sans-serif;
+  font-size: 15px;
+  font-weight: bold;
+
+  letter-spacing: 1px;
+
+  background: #fcf6fa;
+
+  border: 2px solid #231815;
+
+  padding: 5px 8px;
+
+  pointer-events: none;
+
+  animation: dragFloat 1.2s
+    ease-in-out infinite alternate;
+}
+
+/* 살짝 위아래로 움직이는 효과 */
+@keyframes dragFloat {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(-5px);
+  }
+}
+
+/* 터치하면 부드럽게 사라짐 */
+#broomHint.hide-hint {
+  animation: dragHide .3s ease forwards;
+}
+
+@keyframes dragHide {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+
+/* ==========================================
+   WICHU 첫 등장 인사 말풍선
+========================================== */
+
+#wichuGreeting {
+  position: absolute;
+
+  /* 위츄 머리 위 */
+  left: 53%;
+  top: 49%;
+
+  transform: translateX(-50%);
+
+  z-index: 8;
+
+  width: max-content;
+  max-width: 88%;
+
+  padding: 8px 12px;
+
+  background: #fff9fc;
+  color: #231815;
+
+  border: 2px solid #231815;
+  border-radius: 9px;
+
+  font-family:
+    "WichuPixel",
+    "WichuKorean",
+    sans-serif;
+
+  font-size: clamp(11px, 2.5vw, 15px);
+  line-height: 1.5;
+
+  text-align: center;
+
+  white-space: normal;
+  overflow-wrap: anywhere;
+
+  pointer-events: none;
+
+  animation: wichuGreetingIn .3s ease-out both;
+}
+
+/* 말풍선 아래 꼬리 */
+#wichuGreeting::after {
+  content: "";
+
+  position: absolute;
+
+  left: 50%;
+  bottom: -9px;
+
+  width: 13px;
+  height: 13px;
+
+  background: #fff9fc;
+
+  border-right: 2px solid #231815;
+  border-bottom: 2px solid #231815;
+
+  transform:
+    translateX(-50%) rotate(45deg);
+}
+
+/* 부드럽게 등장 */
+@keyframes wichuGreetingIn {
+  from {
+    opacity: 0;
+    transform:
+      translate(-50%, 5px);
+  }
+
+  to {
+    opacity: 1;
+    transform:
+      translate(-50%, 0);
+  }
+}
+
+/* hidden 상태 확실히 숨기기 */
+#wichuGreeting[hidden] {
+  display: none !important;
+}
+
+
+/* 위츄 첫 인사 말풍선 */
+
+#wichuGreeting {
+  position: absolute;
+  left: 53%;
+  top: 49%;
+  transform: translateX(-50%);
+
+  z-index: 8;
+
+  width: max-content;
+  max-width: 88%;
+
+  padding: 8px 12px;
+
+  background: #fff9fc;
+  color: #231815;
+
+  border: 2px solid #231815;
+  border-radius: 9px;
+
+  font-family:
+    "WichuPixel",
+    "WichuKorean",
+    sans-serif;
+
+  font-size: clamp(11px, 2.5vw, 15px);
+  line-height: 1.5;
+  text-align: center;
+
+  overflow-wrap: anywhere;
+  pointer-events: none;
+}
+
+#wichuGreeting::after {
+  content: "";
+
+  position: absolute;
+  left: 50%;
+  bottom: -9px;
+
+  width: 13px;
+  height: 13px;
+
+  background: #fff9fc;
+
+  border-right: 2px solid #231815;
+  border-bottom: 2px solid #231815;
+
+  transform:
+    translateX(-50%) rotate(45deg);
+}
+
+#wichuGreeting.greeting-show {
+  animation: wichuGreetingIn .3s ease-out both;
+}
+
+@keyframes wichuGreetingIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+#wichuGreeting[hidden] {
+  display: none !important;
+}
+
+
+/* ==========================================
+   위츄 말풍선 영어 / 한글 크기 균형
+========================================== */
+
+#wichuGreeting {
+  display: block;
+
+  font-size: 15px !important;
+  line-height: 1.5 !important;
+
+  padding: 7px 10px !important;
+
+  white-space: nowrap;
+  max-width: 92%;
+}
+
+/* 영어 문장 */
+#wichuGreeting .greeting-english {
+  font-family: "WichuPixel", sans-serif;
+  font-size: 15px;
+  font-weight: normal;
+  vertical-align: baseline;
+}
+
+/* 사용자 닉네임 */
+#wichuGreeting .greeting-name {
+  font-family:
+    "WichuKorean",
+    "WichuPixel",
+    sans-serif;
+
+  font-size: 11px;
+  font-weight: normal;
+
+  letter-spacing: -0.3px;
+  vertical-align: baseline;
+}
+
+/* 영문 닉네임은 영어와 같은 크기 */
+#wichuGreeting .greeting-name:lang(en) {
+  font-size: 15px;
+}
+
+/* 숨김 유지 */
+#wichuGreeting[hidden] {
+  display: none !important;
+}
+
+
+
+/* ==========================================
+   SHOP MENU — FINAL POSITION FIX
+========================================== */
+
+/* SHOP 전체 패널의 위치는 움직이지 않음 */
+#panelContent.v7-shop-layout {
+  transform: none !important;
+  padding-top: 0 !important;
+}
+
+/* 비어 있는 SHOP 제목은 공간만 유지 */
+#panelContent.v7-shop-layout .v7-title {
+  visibility: hidden !important;
+}
+
+/* 아이콘, 이름, 가격, BACK 모두 아래로 이동 */
+#panelContent.v7-shop-layout .v7-options {
+  position: relative;
+  transform: translateY(18px) !important;
+}
+
+/* 하단 별 개수 / ROOM 진행률 문구 제거 */
+#panelContent.v7-shop-layout .v7-status {
+  display: none !important;
+}
+
+/* SHOP — BACK 버튼만 위로 이동 */
+#panelContent.v7-shop-layout .v7-options > .v7-selectable:last-child {
+  transform: translateY(-18px) !important;
 }
 
