@@ -1291,12 +1291,14 @@ function downloadEvolutionCard() {
         setNicknameFont();
       }
 
-      ctx.fillText(
-        nickname,
-        540,
-        945,
-        580
-      );
+      
+ctx.fillText(
+  nickname,
+  580 * factor,
+  845 * factor,
+  290 * factor
+);
+
 
       // 5. JPG 다운로드
       const link = document.createElement("a");
@@ -3335,7 +3337,7 @@ maxHeight: fullscreen ? "85vh" : "90vh",
 
     ctx.fillStyle = "#211815";
     ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
+    ctx.textBaseline = "alphabetic";
 
     let fontSize = 34 * factor;
 
@@ -3354,12 +3356,28 @@ maxHeight: fullscreen ? "85vh" : "90vh",
       fontSize -= 2 * factor;
     } while (true);
 
+    c
+    // 최종 PNG 이름표의 정확한 중앙
+    const nameCenterX = 556 * factor;
+    const nameCenterY = 813 * factor;
+
+    // 실제 글자 높이를 측정해 시각적으로 중앙 정렬
+    const metrics = ctx.measureText(nickname);
+
+    const centeredY =
+      nameCenterY +
+      (
+        metrics.actualBoundingBoxAscent -
+        metrics.actualBoundingBoxDescent
+      ) / 2;
+
     ctx.fillText(
       nickname,
-      559 * factor,
-      811 * factor,
+      nameCenterX,
+      centeredY,
       290 * factor
     );
+
 
     // PNG로 다운로드
     const data = canvas.toDataURL("image/png");
