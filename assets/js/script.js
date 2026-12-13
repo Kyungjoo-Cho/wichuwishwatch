@@ -3371,12 +3371,14 @@ const nameCenterY = 834 * factor;
         metrics.actualBoundingBoxDescent
       ) / 2;
 
-    ctx.fillText(
-      nickname,
-      nameCenterX,
-      centeredY,
-      290 * factor
-    );
+    
+ctx.fillText(
+  nickname,
+  nameCenterX + 14 * factor,
+  centeredY + 24 * factor,
+  290 * factor
+);
+
 
 
     // PNG로 다운로드
