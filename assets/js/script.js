@@ -3364,32 +3364,21 @@ maxHeight: fullscreen ? "85vh" : "90vh",
     ctx.textAlign = "center";
 ctx.textBaseline = "alphabetic";
 
-    const nameCenterX = 571 * factor;
-    const nameCenterY = 834 * factor;
-
-    // 글자의 실제 경계를 기준으로 정중앙 배치
-    const metrics = ctx.measureText(nickname);
-
-    const textDrawX =
-      nameCenterX -
-      (
-        metrics.actualBoundingBoxRight -
-        metrics.actualBoundingBoxLeft
-      ) / 2;
-
-    const textDrawY =
-      nameCenterY +
-      (
-        metrics.actualBoundingBoxAscent -
-        metrics.actualBoundingBoxDescent
-      ) / 2;
+    
+    // 다운로드 PNG 닉네임 중앙 정렬
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
 
     ctx.fillText(
       nickname,
-      textDrawX,
-      textDrawY,
+      573 * factor,
+      836 * factor,
       290 * factor
     );
+
+    console.log("EVOLVE NAME FIX 573 836");
+
+   
 
 
 
