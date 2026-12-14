@@ -58,8 +58,8 @@ if (missing.length) {
    GAME SETTINGS
 ========================================== */
 
-const TEST_MODE = false;
-const EVOLVE_TEST_DIRECT = false;
+const TEST_MODE = true;
+const EVOLVE_TEST_DIRECT = true;
 const START_STARS = 10;
 const ROOM_FADE_MS = 1500;
 const SCENE_LOADING_MS = 1200;
@@ -355,12 +355,29 @@ function enterRoom() {
     gameHud.hidden = false;
 
     
-    
-updateHud();
-showWichuGreeting();
+    updateHud();
 
-console.log("ROOM COMPLETE");
+    if (EVOLVE_TEST_DIRECT) {
+      // 테스트 모드: 닉네임 입력 후 진화 화면으로 이동
+      wichuGreeting.hidden = true;
 
+      menuPanel.hidden = false;
+
+      menuButton.setAttribute(
+        "aria-expanded",
+        "true"
+      );
+
+      inoutButton.disabled = true;
+
+      openPage("evolve");
+
+      console.log("EVOLVE TEST READY");
+    } else {
+      // 일반 모드: 기존 ROOM 입장
+      showWichuGreeting();
+      console.log("ROOM COMPLETE");
+    }
 
   }, ROOM_FADE_MS);
 }
