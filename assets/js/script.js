@@ -3358,26 +3358,39 @@ maxHeight: fullscreen ? "85vh" : "90vh",
 
     c
     // 최종 PNG 이름표의 정확한 중앙
-    const nameCenterX = 571 * factor;
-const nameCenterY = 834 * factor;
+    
+    // 이름표 내부의 실제 중심 좌표
 
-    // 실제 글자 높이를 측정해 시각적으로 중앙 정렬
+    ctx.textAlign = "center";
+ctx.textBaseline = "alphabetic";
+
+    const nameCenterX = 571 * factor;
+    const nameCenterY = 834 * factor;
+
+    // 글자의 실제 경계를 기준으로 정중앙 배치
     const metrics = ctx.measureText(nickname);
 
-    const centeredY =
+    const textDrawX =
+      nameCenterX -
+      (
+        metrics.actualBoundingBoxRight -
+        metrics.actualBoundingBoxLeft
+      ) / 2;
+
+    const textDrawY =
       nameCenterY +
       (
         metrics.actualBoundingBoxAscent -
         metrics.actualBoundingBoxDescent
       ) / 2;
 
-    
-ctx.fillText(
-  nickname,
-  nameCenterX + 14 * factor,
-  centeredY + 24 * factor,
-  290 * factor
-);
+    ctx.fillText(
+      nickname,
+      textDrawX,
+      textDrawY,
+      290 * factor
+    );
+
 
 
 
