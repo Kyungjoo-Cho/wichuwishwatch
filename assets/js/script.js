@@ -3356,7 +3356,7 @@ maxHeight: fullscreen ? "85vh" : "90vh",
       fontSize -= 2 * factor;
     } while (true);
 
-    c
+    
     // 최종 PNG 이름표의 정확한 중앙
     
     // 이름표 내부의 실제 중심 좌표
