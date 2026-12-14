@@ -355,29 +355,12 @@ function enterRoom() {
     gameHud.hidden = false;
 
     
-    updateHud();
+    
+updateHud();
+showWichuGreeting();
 
-    if (EVOLVE_TEST_DIRECT) {
-      // 테스트 모드: 닉네임 입력 후 진화 화면으로 이동
-      wichuGreeting.hidden = true;
+console.log("ROOM COMPLETE");
 
-      menuPanel.hidden = false;
-
-      menuButton.setAttribute(
-        "aria-expanded",
-        "true"
-      );
-
-      inoutButton.disabled = true;
-
-      openPage("evolve");
-
-      console.log("EVOLVE TEST READY");
-    } else {
-      // 일반 모드: 기존 ROOM 입장
-      showWichuGreeting();
-      console.log("ROOM COMPLETE");
-    }
 
   }, ROOM_FADE_MS);
 }
