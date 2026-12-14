@@ -58,8 +58,8 @@ if (missing.length) {
    GAME SETTINGS
 ========================================== */
 
-const TEST_MODE = true;
-const EVOLVE_TEST_DIRECT = true;
+const TEST_MODE = false;
+const EVOLVE_TEST_DIRECT = false;
 const START_STARS = 10;
 const ROOM_FADE_MS = 1500;
 const SCENE_LOADING_MS = 1200;
