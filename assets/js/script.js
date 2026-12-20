@@ -66,7 +66,7 @@ const SCENE_LOADING_MS = 1200;
 const MAX_POOP = 6;
 const FIRST_GARDEN_REWARD = 30;
 const FIRST_ROOM_REWARD = 30;
-const EVOLVE_TOTAL_STARS = 150;
+const EVOLVE_TOTAL_STARS = 120;
 const BROOM_NOTICE_MS = 5000;
 const GREETING_MS = 5000;
 
@@ -1055,15 +1055,19 @@ function buyItem(item) {
    EVOLVE
 ========================================== */
 
+
 function canEvolve() {
   return (
     !isEvolved &&
-    totalStars >= EVOLVE_TOTAL_STARS &&
+    stars >= EVOLVE_TOTAL_STARS &&
     isRoomComplete() &&
+    hasBroom &&
     gardenCleared &&
+    poops.length === 0 &&
     hasPlayedMinigame
   );
 }
+
 
 const EVOLVE_NAMES = [
   "SION", "RIKU", "YUSHI",
@@ -1806,7 +1810,7 @@ function renderEvolve() {
 
 
 function startEvolution() {
-  if (!EVOLVE_TEST_DIRECT && !canEvolve()) return;
+  if (!canEvolve()) return;
   if (panelPage !== "evolve") return;
 
 
@@ -1971,6 +1975,9 @@ function renderEvolveResult() {
   const nickname = document.createElement("div");
 
   nickname.textContent = playerName || "";
+
+  nickname.classList.add("evolve-result-nickname");
+
 
   Object.assign(nickname.style, {
     position: "absolute",

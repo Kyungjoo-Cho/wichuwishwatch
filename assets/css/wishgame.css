@@ -1400,3 +1400,33 @@
     contain: layout paint;
   }
 }
+
+
+/* ==========================================
+   MOBILE WISH BEAT FIX
+   ARROW SIZE + SCORE POSITION
+========================================== */
+
+@media (max-width: 700px) {
+
+  /* 좌우 화살표 크기 보정 */
+  /* 위아래 화살표는 기존 크기 유지 */
+
+  .wb-fixed-arrow[src*="wb-arrow-left"],
+  .wb-fixed-arrow[src*="wb-arrow-right"],
+
+  .wb-falling-arrow[src*="wb-arrow-left"],
+  .wb-falling-arrow[src*="wb-arrow-right"],
+
+  .wb-touch-key img[src*="wb-arrow-left"],
+  .wb-touch-key img[src*="wb-arrow-right"] {
+    scale: 1.35 !important;
+  }
+
+  /* PERFECT 판정 기준과 위치는 변경하지 않음 */
+
+  /* SCORE / 랭킹 전체를 조금 위로 이동 */
+  .wb-score-screen .wb-score-compact {
+    transform: translateY(-8%) !important;
+  }
+}

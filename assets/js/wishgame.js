@@ -2697,3 +2697,149 @@ function createMiniPause(root, onContinue, onExit) {
 ================================================== */
 
 console.log("WISHGAME VERSION 10 LOADED");
+
+
+
+/* ==========================================
+   WICHU MOBILE BACK BUTTON -> PAUSE
+
+   CATCH THE WISH + WISH BEAT
+   기존 게임 함수 수정 없이 연결
+========================================== */
+
+(() => {
+  "use strict";
+
+  const media = window.matchMedia(
+    "(pointer: coarse) and (max-width: 700px)"
+  );
+
+  const screen = document.getElementById(
+    "screenArea"
+  );
+
+  if (!screen) return;
+
+  const originalCatch = window.startCatchTheWish;
+  const originalBeat = window.startWishBeat;
+
+  if (
+    typeof originalCatch !== "function" ||
+    typeof originalBeat !== "function"
+  ) {
+    return;
+  }
+
+  const STATE_KEY = "__wichuMiniGamePause";
+
+  let armed = false;
+
+  function activeGameRoot() {
+    return screen.querySelector(
+      ".ctw-root, .wb-root"
+    );
+  }
+
+  /* --------------------------------------
+     모바일 뒤로가기 기록 설정
+  -------------------------------------- */
+
+  function arm() {
+    if (!media.matches || armed) return;
+
+    try {
+      const previous = history.state;
+
+      const state =
+        previous && typeof previous === "object"
+          ? { ...previous }
+          : {};
+
+      state[STATE_KEY] = true;
+
+      history.pushState(
+        state,
+        "",
+        location.href
+      );
+
+      armed = true;
+
+    } catch (error) {
+      console.warn(
+        "모바일 뒤로가기 PAUSE 설정 불가",
+        error
+      );
+    }
+  }
+
+  /* --------------------------------------
+     기존 미니게임 실행 함수 유지
+  -------------------------------------- */
+
+  function wrap(original) {
+    return function (...args) {
+      const result = original.apply(this, args);
+
+      if (activeGameRoot()) {
+        arm();
+      }
+
+      return result;
+    };
+  }
+
+  window.startCatchTheWish = wrap(originalCatch);
+  window.startWishBeat = wrap(originalBeat);
+
+  /* --------------------------------------
+     휴대폰 뒤로가기 처리
+  -------------------------------------- */
+
+  window.addEventListener("popstate", () => {
+    if (!armed) return;
+
+    armed = false;
+
+    const root = activeGameRoot();
+
+    if (!root) return;
+
+    // 다음 뒤로가기도 감지
+    arm();
+
+    const playing = root.querySelector(
+      ".ctw-play, .wb-play"
+    );
+
+    const paused = root.querySelector(
+      ".wichu-mini-pause"
+    );
+
+    if (playing && !paused) {
+      // 기존 PAUSE 로직 재사용
+      document.getElementById(
+        "buttonB"
+      )?.click();
+    }
+  });
+
+  /* --------------------------------------
+     미니게임 종료 시 기록 정리
+  -------------------------------------- */
+
+  const observer = new MutationObserver(() => {
+    if (!armed || activeGameRoot()) return;
+
+    armed = false;
+
+    if (history.state?.[STATE_KEY]) {
+      history.back();
+    }
+  });
+
+  observer.observe(screen, {
+    childList: true
+  });
+
+})();
