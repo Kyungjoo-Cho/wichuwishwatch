@@ -2904,49 +2904,29 @@ function setupWichuButtonLabels() {
       }
     }
 
+    
     labels.forEach((label, index) => {
-      
-const nextText =
-  words[index] === "—" ? "" : words[index];
+      label.textContent =
+        words[index] === "—"
+          ? ""
+          : words[index];
 
-const nextDisplay =
-  visible ? "block" : "none";
-
-if (label.textContent !== nextText) {
-  label.textContent = nextText;
-}
-
-if (label.style.display !== nextDisplay) {
-  label.style.display = nextDisplay;
-}
-
-
-  
-  // 화면 변화가 여러 번 발생해도
-  // 한 프레임에 최대 한 번만 버튼 글씨 갱신
-  let labelUpdateQueued = false;
-
-  const observer = new MutationObserver(() => {
-    if (labelUpdateQueued) return;
-
-    labelUpdateQueued = true;
-
-    requestAnimationFrame(() => {
-      labelUpdateQueued = false;
-      updateLabels();
+      label.style.display =
+        visible ? "block" : "none";
     });
-  });
+  }
 
+  const observer = new MutationObserver(updateLabels);
 
   const screen =
     document.getElementById("screenArea");
 
-  if (screen) {
-    observer.observe(screen, {
-      childList: true,
-      subtree: true
-    });
-  }
+if (screen) {
+  observer.observe(screen, {
+    childList: true,
+    subtree: true
+  });
+}
 
   observer.observe(menuPanel, {
     childList: true,
