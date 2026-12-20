@@ -2660,3 +2660,208 @@ button:focus-visible {
     background-attachment: scroll !important;
   }
 }
+
+
+/* ==========================================
+   WICHU - MOBILE LAYOUT FIX
+   버튼 / 첫 인사 / SHOP
+========================================== */
+
+@media (max-width: 768px) {
+
+  /* ----------------------------------------
+     1. A / B / C 버튼 글씨 중앙 정렬
+  ---------------------------------------- */
+
+  #buttonA .wichu-button-label,
+  #buttonB .wichu-button-label,
+  #buttonC .wichu-button-label {
+    position: absolute !important;
+
+    left: 50% !important;
+    top: 50% !important;
+
+    transform: translate(-50%, -50%) !important;
+
+    width: 100% !important;
+    max-width: 100% !important;
+
+    padding: 0 !important;
+    margin: 0 !important;
+
+    font-family: Arial, sans-serif !important;
+    font-size: clamp(7px, 1.8vw, 9px) !important;
+    font-weight: 600 !important;
+
+    line-height: 1 !important;
+    letter-spacing: -0.2px !important;
+    white-space: nowrap !important;
+    text-align: center !important;
+
+    pointer-events: none !important;
+  }
+
+  /* ----------------------------------------
+     2. 첫 인사 말풍선
+     위츄를 가리지 않도록 위쪽에 배치
+  ---------------------------------------- */
+
+  #wichuGreeting {
+    position: absolute !important;
+
+    left: 50% !important;
+    top: 21% !important;
+    bottom: auto !important;
+
+    transform: translateX(-50%) !important;
+
+    width: max-content !important;
+    max-width: 90% !important;
+
+    padding: 6px 9px !important;
+
+    font-size: 11px !important;
+    line-height: 1.35 !important;
+
+    text-align: center !important;
+    white-space: nowrap !important;
+  }
+
+  #wichuGreeting .greeting-english {
+    font-size: 11px !important;
+  }
+
+  #wichuGreeting .greeting-name,
+  #wichuGreeting .greeting-name:lang(en) {
+    font-size: 10px !important;
+  }
+
+  /* ----------------------------------------
+     3. SHOP 내부 전체 비율 축소
+     다른 MENU / EVOLVE 화면에는 미적용
+  ---------------------------------------- */
+
+  #menuPanel #panelContent.v7-shop-layout {
+    inset: 6% 13% 8% !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+
+    align-items: center !important;
+    justify-content: center !important;
+
+    gap: 0 !important;
+    transform: none !important;
+    padding: 0 !important;
+  }
+
+  /* SHOP의 빈 제목 공간 제거 */
+
+  #menuPanel #panelContent.v7-shop-layout
+  .v7-title {
+    display: none !important;
+  }
+
+  /* 상품 4개 + BACK */
+
+  #menuPanel #panelContent.v7-shop-layout
+  .v7-options {
+    position: relative !important;
+
+    width: 100% !important;
+    height: auto !important;
+    max-height: 100% !important;
+    min-height: 0 !important;
+
+    display: grid !important;
+
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr)) !important;
+
+    column-gap: 4px !important;
+    row-gap: 3px !important;
+
+    align-items: center !important;
+    justify-items: center !important;
+    align-content: center !important;
+
+    transform: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* 개별 상품 크기 */
+
+  #menuPanel #panelContent.v7-shop-layout
+  .v7-action {
+    width: 100% !important;
+    min-height: 0 !important;
+
+    gap: 1px !important;
+    padding: 1px !important;
+    margin: 0 !important;
+
+    font-size: 10px !important;
+    line-height: 1.1 !important;
+  }
+
+  /* 상품 이미지 */
+
+  #menuPanel #panelContent.v7-shop-layout
+  .v7-action > img {
+    width: 31px !important;
+    height: 31px !important;
+
+    max-width: 100% !important;
+
+    object-fit: contain !important;
+  }
+
+  /* FRAME / LAMP / BED / BROOM */
+
+  #menuPanel #panelContent.v7-shop-layout
+  .v7-action > span {
+    font-size: 10px !important;
+    line-height: 1.15 !important;
+    margin: 0 !important;
+  }
+
+  /* 별 가격 */
+
+  #menuPanel #panelContent.v7-shop-layout
+  .v7-action > small {
+    font-size: 9px !important;
+    line-height: 1.15 !important;
+    margin: 0 !important;
+  }
+
+  /* BACK 버튼을 보이는 영역으로 */
+
+  #menuPanel #panelContent.v7-shop-layout
+  .v7-options > .v7-action:last-child {
+    grid-column: 1 / -1 !important;
+    justify-self: center !important;
+
+    width: auto !important;
+
+    margin: 1px 0 0 !important;
+    padding: 2px 9px !important;
+
+    transform: none !important;
+  }
+
+  /* ----------------------------------------
+     4. 모바일 렌더링 부담 줄이기
+  ---------------------------------------- */
+
+  body,
+  .loading-screen {
+    background-attachment: scroll !important;
+  }
+
+  /* 반복되는 빗자루 안내 흔들림 제거 */
+
+  #broomHint {
+    animation: none !important;
+  }
+}
