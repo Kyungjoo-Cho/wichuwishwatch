@@ -2030,3 +2030,515 @@ button:focus-visible {
   transform: translateY(-18px) !important;
 }
 
+
+
+/* ==========================================
+   WICHU HELP BUTTON
+========================================== */
+
+.wichu-help-button {
+  position: absolute;
+
+  left: 15%;
+  top: 23%;
+
+  width: clamp(28px, 5.5%, 42px);
+  aspect-ratio: 1 / 1;
+
+  z-index: 50;
+
+  border: none;
+  padding: 0;
+  background: transparent;
+
+  cursor: pointer;
+}
+
+.wichu-help-button img {
+  width: 100%;
+  height: 100%;
+
+  display: block;
+  object-fit: contain;
+
+  image-rendering: pixelated;
+}
+
+.wichu-help-button:hover {
+  transform: scale(1.08);
+}
+
+/* ==========================================
+   HELP POPUP OVERLAY
+========================================== */
+
+.wichu-help-overlay {
+  position: fixed;
+  inset: 0;
+
+  z-index: 100001;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 16px;
+
+  background: rgba(33, 24, 21, 0.38);
+}
+
+.wichu-help-overlay[hidden] {
+  display: none !important;
+}
+
+/* ==========================================
+   HELP PANEL
+========================================== */
+
+.wichu-help-panel {
+  position: relative;
+
+  width: min(540px, 100%);
+  max-height: 85vh;
+  max-height: 85dvh;
+
+  overflow-y: auto;
+
+  padding: 30px 26px;
+
+  background: #fff9fc;
+
+  border: 3px solid #f2a9c7;
+  border-radius: 18px;
+
+  box-shadow: 5px 6px 0 #f6d4e3;
+
+  font-family:
+    "WichuKorean",
+    "WichuPixel",
+    monospace;
+
+  color: #211815;
+}
+
+/* 제목 */
+
+.wichu-help-panel h2 {
+  margin: 0;
+
+  text-align: center;
+
+  font-family: "WichuPixel", monospace;
+
+  font-size: 27px;
+  font-weight: bold;
+
+  color: #e69bb9;
+}
+
+.wichu-help-subtitle {
+  margin: 10px 0 22px;
+
+  text-align: center;
+
+  font-size: 15px;
+  color: #a97990;
+}
+
+/* 닫기 버튼 */
+
+.wichu-help-close {
+  position: absolute;
+
+  top: 12px;
+  right: 14px;
+
+  border: none;
+  background: transparent;
+
+  font-family: "WichuPixel", monospace;
+  font-size: 20px;
+  color: #d98fac;
+
+  cursor: pointer;
+}
+
+/* ==========================================
+   HELP STEPS
+========================================== */
+
+.wichu-help-steps {
+  display: flex;
+  flex-direction: column;
+
+  gap: 10px;
+}
+
+.wichu-help-step {
+  display: flex;
+  flex-direction: column;
+
+  gap: 7px;
+
+  padding: 13px 15px;
+
+  border: 1px solid #f4d2e2;
+  border-radius: 9px;
+
+  background: #fffefe;
+
+  line-height: 1.7;
+}
+
+.wichu-help-step strong {
+  font-size: 15px;
+  font-weight: bold;
+
+  color: #d98fac;
+}
+
+.wichu-help-step span {
+  font-size: 13px;
+  font-weight: normal;
+
+  color: #3a3033;
+
+  word-break: keep-all;
+}
+
+/* 모바일 */
+
+@media (max-width: 500px) {
+  .wichu-help-panel {
+    padding: 28px 16px 20px;
+  }
+
+  .wichu-help-panel h2 {
+    font-size: 22px;
+  }
+
+  .wichu-help-step {
+    padding: 11px 12px;
+  }
+
+  .wichu-help-step strong {
+    font-size: 13px;
+  }
+
+  .wichu-help-step span {
+    font-size: 12px;
+  }
+}
+
+
+/* ==========================================
+   WICHU WISH WATCH - HELP
+========================================== */
+
+/* HELP 아이콘 + 글씨 */
+
+#wichuHelpButton {
+  position: fixed;
+  left: 24px;
+  top: 24px;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  width: auto;
+  height: 50px;
+
+  z-index: 200;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* HELP 아이콘 */
+
+#wichuHelpButton img {
+  display: block;
+
+  width: 50px;
+  height: 50px;
+
+  flex-shrink: 0;
+  object-fit: contain;
+
+  image-rendering: pixelated;
+}
+
+/* 아이콘 옆 도움말 HELP 글씨 */
+
+.wichu-help-label {
+  display: inline-block;
+  font-family: "WichuPixel", "WichuKorean", monospace;
+  font-size: 18px;
+  line-height: 1;
+  letter-spacing: 2px;
+  white-space: nowrap;
+
+  color: #d94f91;
+
+  text-shadow:
+    -1px -1px 0 #ffffff,
+     1px -1px 0 #ffffff,
+    -1px  1px 0 #ffffff,
+     1px  1px 0 #ffffff,
+     0px -1px 0 #ffffff,
+     0px  1px 0 #ffffff,
+    -1px  0px 0 #ffffff,
+     1px  0px 0 #ffffff;
+}
+
+/* 마우스를 올리면 살짝 커짐 */
+
+#wichuHelpButton:hover {
+  transform: scale(1.05);
+}
+
+/* ==========================================
+   HELP 팝업 배경
+========================================== */
+
+#wichuHelpOverlay {
+  position: fixed;
+  inset: 0;
+
+  z-index: 999999;
+
+  justify-content: center;
+  align-items: center;
+
+  padding: 18px;
+
+  background: rgba(33, 24, 21, 0.4);
+}
+
+/* ==========================================
+   HELP 팝업 창
+========================================== */
+
+.wichu-help-panel {
+  position: relative;
+
+  width: min(600px, 94vw);
+  max-height: 85vh;
+  max-height: 85dvh;
+
+  overflow-y: auto;
+  box-sizing: border-box;
+
+  padding: 28px 26px;
+
+  background: #FFFAFD;
+
+  border: 3px solid #EEACC7;
+  border-radius: 16px;
+
+  box-shadow: 5px 5px 0 #F4D3E2;
+
+  font-family:
+    "WichuKorean",
+    "WichuPixel",
+    monospace;
+
+  color: #211815;
+  line-height: 1.6;
+}
+
+/* ==========================================
+   도움말 제목
+========================================== */
+
+.wichu-help-panel h2 {
+  margin: 0 0 12px;
+
+  font-family:
+    "WichuKorean",
+    monospace !important;
+
+  font-size: 30px;
+  font-weight: bold;
+  line-height: 1.5;
+
+  text-align: center;
+
+  color: #B75D86;
+}
+
+/* WICHU 소개 문구 */
+
+.wichu-help-subtitle {
+  margin: 8px 0 20px;
+
+  font-family:
+    "WichuKorean",
+    monospace !important;
+
+  font-size: 17px;
+  line-height: 1.8;
+
+  text-align: center;
+  color: #211815;
+}
+
+/* 추천 게임 방식 제목 */
+
+.wichu-help-panel > p:not(.wichu-help-subtitle) {
+  font-family:
+    "WichuKorean",
+    monospace !important;
+
+  font-size: 19px;
+  font-weight: bold;
+  line-height: 1.6;
+
+  text-align: center;
+
+  color: #B75D86;
+}
+
+/* ==========================================
+   닫기 X 버튼
+========================================== */
+
+.wichu-help-close {
+  position: absolute;
+
+  top: 10px;
+  right: 13px;
+
+  padding: 4px;
+
+  border: none;
+  background: transparent;
+
+  font-family:
+    "WichuPixel",
+    monospace;
+
+  font-size: 23px;
+  color: #D992B1;
+
+  cursor: pointer;
+}
+
+/* ==========================================
+   도움말 단계별 카드
+========================================== */
+
+.wichu-help-step {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+
+  gap: 7px;
+
+  padding: 15px 18px;
+  margin-bottom: 12px;
+
+  border: 1px solid #E8BFD1;
+  border-radius: 10px;
+
+  background: #FFFFFF;
+
+  text-align: left;
+  line-height: 1.7;
+}
+
+/* 단계별 제목 */
+
+.wichu-help-step strong {
+  display: block;
+  width: 100%;
+
+  font-family:
+    "WichuKorean",
+    monospace;
+
+  font-size: 17px;
+  font-weight: bold;
+  line-height: 1.6;
+
+  color: #A54C76;
+
+  letter-spacing: 0;
+  white-space: normal;
+
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+
+  text-shadow: none;
+}
+
+/* 단계별 설명 */
+
+.wichu-help-step span {
+  display: block;
+
+  font-family:
+    "WichuKorean",
+    monospace;
+
+  font-size: 16px;
+  font-weight: normal;
+  line-height: 1.8;
+
+  color: #211815;
+
+  letter-spacing: 0;
+  white-space: normal;
+  word-break: keep-all;
+
+  text-shadow: none;
+}
+
+/* ==========================================
+   모바일 화면
+========================================== */
+
+@media (max-width: 500px) {
+
+  #wichuHelpButton {
+    left: 12px;
+    top: 12px;
+    gap: 6px;
+    height: 38px;
+  }
+
+  #wichuHelpButton img {
+    width: 38px;
+    height: 38px;
+  }
+
+  .wichu-help-label {
+    font-size: 16px;
+  }
+
+  .wichu-help-panel {
+    padding: 24px 16px;
+  }
+
+  .wichu-help-panel h2 {
+    font-size: 24px;
+  }
+
+  .wichu-help-subtitle {
+    font-size: 14px;
+  }
+
+  .wichu-help-step {
+    padding: 12px 13px;
+  }
+
+  .wichu-help-step strong {
+    font-size: 14px;
+  }
+
+  .wichu-help-step span {
+    font-size: 13px;
+  }
+}

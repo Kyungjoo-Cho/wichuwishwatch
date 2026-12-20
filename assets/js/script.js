@@ -58,15 +58,15 @@ if (missing.length) {
    GAME SETTINGS
 ========================================== */
 
-const TEST_MODE = true;
-const EVOLVE_TEST_DIRECT = true;
-const START_STARS = 10;
+const TEST_MODE = false;
+const EVOLVE_TEST_DIRECT = false;
+const START_STARS = 0;
 const ROOM_FADE_MS = 1500;
 const SCENE_LOADING_MS = 1200;
 const MAX_POOP = 6;
 const FIRST_GARDEN_REWARD = 30;
 const FIRST_ROOM_REWARD = 30;
-const EVOLVE_TOTAL_STARS = 200;
+const EVOLVE_TOTAL_STARS = 150;
 const BROOM_NOTICE_MS = 5000;
 const GREETING_MS = 5000;
 
@@ -357,27 +357,8 @@ function enterRoom() {
     
     updateHud();
 
-    if (EVOLVE_TEST_DIRECT) {
-      // 테스트 모드: 닉네임 입력 후 진화 화면으로 이동
-      wichuGreeting.hidden = true;
-
-      menuPanel.hidden = false;
-
-      menuButton.setAttribute(
-        "aria-expanded",
-        "true"
-      );
-
-      inoutButton.disabled = true;
-
-      openPage("evolve");
-
-      console.log("EVOLVE TEST READY");
-    } else {
-      // 일반 모드: 기존 ROOM 입장
-      showWichuGreeting();
-      console.log("ROOM COMPLETE");
-    }
+    showWichuGreeting();
+console.log("ROOM COMPLETE");
 
   }, ROOM_FADE_MS);
 }
@@ -1077,7 +1058,7 @@ function buyItem(item) {
 function canEvolve() {
   return (
     !isEvolved &&
-    stars >= EVOLVE_TOTAL_STARS &&
+    totalStars >= EVOLVE_TOTAL_STARS &&
     isRoomComplete() &&
     gardenCleared &&
     hasPlayedMinigame
@@ -3481,56 +3462,58 @@ ctx.textBaseline = "alphabetic";
 
 
 
+
 /* ==========================================
    WICHU WISH WATCH - HELP POPUP
-   기존 script.js 맨 아래에 추가
+   디자인은 style.css에서 관리
 ========================================== */
 
 (() => {
   "use strict";
 
   function initWichuHelp() {
-    const device = document.getElementById("device");
-
-    if (!device) return;
     if (document.getElementById("wichuHelpButton")) return;
 
-    /* ======================================
-       HELP 버튼 생성
-    ====================================== */
-
+    // 1. 왼쪽 상단 HELP 버튼
     const helpButton = document.createElement("button");
-
     helpButton.id = "wichuHelpButton";
     helpButton.type = "button";
     helpButton.setAttribute("aria-label", "도움말 열기");
     helpButton.setAttribute("aria-expanded", "false");
 
     const helpIcon = document.createElement("img");
-
-    // HELP 아이콘 경로
-    helpIcon.src = "assets/ui/ui-help.png";
-
-    // 기존 이미지 폴더에 들어 있는 경우
-    helpIcon.onerror = () => {
-      if (!helpIcon.dataset.fallback) {
-        helpIcon.dataset.fallback = "1";
-        helpIcon.src = "assets/images/ui/ui-help.png";
-      }
-    };
-
+    helpIcon.src = "assets/images/ui/ui-help.png";
     helpIcon.alt = "";
     helpIcon.draggable = false;
 
-    helpButton.appendChild(helpIcon);
-    device.appendChild(helpButton);
+    // 이미지 경로 오류가 있어도 버튼 표시
+    helpIcon.onerror = () => {
+      const question = document.createElement("span");
+      question.textContent = "?";
 
-    /* ======================================
-       HELP 팝업 내용
-    ====================================== */
+      Object.assign(question.style, {
+        display: "inline-grid",
+        placeItems: "center",
+        width: "50px",
+        height: "50px",
+        flexShrink: "0",
+        color: "#D94F91",
+        fontFamily: '"WichuPixel", monospace',
+        fontSize: "30px"
+      });
 
+      helpIcon.replaceWith(question);
+    };
+
+    const helpLabel = document.createElement("span");
+    helpLabel.className = "wichu-help-label";
+    helpLabel.textContent = "도움말 HELP";
+
+    helpButton.append(helpIcon, helpLabel);
+    document.body.appendChild(helpButton);
+
+    // 2. HELP 팝업
     const overlay = document.createElement("div");
-
     overlay.id = "wichuHelpOverlay";
     overlay.style.display = "none";
 
@@ -3544,42 +3527,60 @@ ctx.textBaseline = "alphabetic";
                 class="wichu-help-close"
                 aria-label="도움말 닫기">×</button>
 
-        <h2 id="wichuHelpTitle">HOW TO PLAY</h2>
-        <p class="wichu-help-subtitle">추천 게임 방식</p>
+        <h2 id="wichuHelpTitle">도움말</h2>
+
+        <p class="wichu-help-subtitle">
+          WICHU를 키워 나만의<br>
+          WISH 캐릭터로 키우자!
+        </p>
+
+        <p style="
+          text-align:center;
+          font-weight:bold;
+          color:#B75D86;
+        ">
+          추천 게임 방식
+        </p>
 
         <div class="wichu-help-step">
-          <strong>01. MENU(B버튼) → GAME</strong>
+          <strong>01. MENU(B버튼) - GAME</strong>
           <span>게임을 하고 별을 모은다!</span>
         </div>
 
         <div class="wichu-help-step">
           <strong>02. GARDEN</strong>
-          <span>문을 클릭해 GARDEN으로 가서
-          SHOP에서 구매한 빗자루로
-          하트똥을 청소한다!</span>
+          <span>
+            문을 클릭해 GARDEN으로 가서
+            SHOP에서 빗자루를 구매해 청소한다!
+          </span>
         </div>
 
         <div class="wichu-help-step">
           <strong>03. ROOM</strong>
-          <span>GAME을 하고 SHOP에서
-          가구를 구매해 ROOM을 꾸민다!</span>
+          <span>
+            GAME을 하고 ROOM을
+            SHOP에서 꾸민다!
+          </span>
         </div>
 
         <div class="wichu-help-step">
-          <strong>04. COLLECT STARS</strong>
-          <span>GAME으로 누적 별 200개를 모은다!</span>
+          <strong>04. COLLECT 150+ STARS</strong>
+          <span>
+            GAME으로 누적 별 150개 이상을 모은다!
+          </span>
         </div>
 
         <div class="wichu-help-step">
           <strong>05. EVOLVE</strong>
-          <span>방꾸미기, 청소, 게임을 완료하고
-          MENU에 생긴 EVOLVE를 클릭!</span>
+          <span>MENU에 생긴 EVOLVE 클릭!</span>
         </div>
 
         <div class="wichu-help-step">
           <strong>06. WISH COME TRUE!</strong>
-          <span>나의 캐릭터를 다운로드하고
-          친구들과 공유하자!</span>
+          <span>
+            나의 캐릭터를 다운로드하고
+            친구들과 공유하자!
+          </span>
         </div>
 
       </div>
@@ -3590,16 +3591,14 @@ ctx.textBaseline = "alphabetic";
     const closeButton =
       overlay.querySelector(".wichu-help-close");
 
-    /* ======================================
-       열기 / 닫기
-    ====================================== */
-
+    // 3. HELP 열기
     function openHelp() {
       overlay.style.display = "flex";
       helpButton.setAttribute("aria-expanded", "true");
       closeButton.focus();
     }
 
+    // 4. HELP 닫기
     function closeHelp() {
       overlay.style.display = "none";
       helpButton.setAttribute("aria-expanded", "false");
@@ -3607,7 +3606,6 @@ ctx.textBaseline = "alphabetic";
     }
 
     helpButton.addEventListener("click", openHelp);
-
     closeButton.addEventListener("click", closeHelp);
 
     overlay.addEventListener("click", event => {
@@ -3627,141 +3625,6 @@ ctx.textBaseline = "alphabetic";
         event.stopImmediatePropagation();
       }
     }, true);
-
-    /* ======================================
-       디자인 CSS 자동 추가
-    ====================================== */
-
-    const style = document.createElement("style");
-
-    style.textContent = `
-      #wichuHelpButton {
-        position: absolute;
-        left: 19%;
-        top: 27%;
-        width: 5.8%;
-        aspect-ratio: 1 / 1;
-        z-index: 200;
-        padding: 0;
-        border: none;
-        background: transparent;
-        cursor: pointer;
-      }
-
-      #wichuHelpButton img {
-        display: block;
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-        image-rendering: pixelated;
-      }
-
-      #wichuHelpButton:hover {
-        transform: scale(1.1);
-      }
-
-      #wichuHelpOverlay {
-        position: fixed;
-        inset: 0;
-        z-index: 999999;
-        justify-content: center;
-        align-items: center;
-        padding: 18px;
-        background: rgba(33, 24, 21, 0.4);
-      }
-
-      .wichu-help-panel {
-        position: relative;
-        width: min(520px, 100%);
-        max-height: 85vh;
-        overflow-y: auto;
-        box-sizing: border-box;
-        padding: 26px 22px;
-        background: #fff9fc;
-        border: 3px solid #eeacc7;
-        border-radius: 16px;
-        box-shadow: 5px 5px 0 #f4d3e2;
-        color: #211815;
-        font-family: "WichuKorean",
-                     "WichuPixel", monospace;
-      }
-
-      .wichu-help-panel h2 {
-        margin: 0;
-        text-align: center;
-        font-family: "WichuPixel", monospace;
-        font-size: 27px;
-        color: #d992b1;
-      }
-
-      .wichu-help-subtitle {
-        margin: 8px 0 20px;
-        text-align: center;
-        font-size: 14px;
-        color: #b47d98;
-      }
-
-      .wichu-help-close {
-        position: absolute;
-        top: 10px;
-        right: 13px;
-        padding: 4px;
-        border: none;
-        background: transparent;
-        font-family: "WichuPixel", monospace;
-        font-size: 23px;
-        color: #d992b1;
-        cursor: pointer;
-      }
-
-      .wichu-help-step {
-        display: flex;
-        flex-direction: column;
-        gap: 5px;
-        padding: 11px 13px;
-        margin-bottom: 9px;
-        background: #ffffff;
-        border: 1px solid #f4d4e3;
-        border-radius: 8px;
-        line-height: 1.65;
-      }
-
-      .wichu-help-step strong {
-        font-family: "WichuPixel",
-                     "WichuKorean", monospace;
-        font-size: 14px;
-        color: #d992b1;
-      }
-
-      .wichu-help-step span {
-        font-family: "WichuKorean",
-                     "WichuPixel", monospace;
-        font-size: 13px;
-        color: #33282d;
-        white-space: normal;
-        word-break: keep-all;
-      }
-
-      @media (max-width: 500px) {
-        .wichu-help-panel {
-          padding: 25px 14px 16px;
-        }
-
-        .wichu-help-panel h2 {
-          font-size: 22px;
-        }
-
-        .wichu-help-step strong {
-          font-size: 12px;
-        }
-
-        .wichu-help-step span {
-          font-size: 12px;
-        }
-      }
-    `;
-
-    document.head.appendChild(style);
   }
 
   if (document.readyState === "loading") {

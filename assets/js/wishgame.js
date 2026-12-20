@@ -1057,7 +1057,7 @@ function createMiniPause(root, onContinue, onExit) {
 
   // 판정 관련 기존 값 유지
   const TOP_Y = 20;
-  const HIT_Y = 93.6;
+  const HIT_Y = 90;
   const CLEAR_ACCURACY = 0.70;
   const MISS_PENALTY = 8;
 
@@ -1469,6 +1469,7 @@ function createMiniPause(root, onContinue, onExit) {
      PLAY SCREEN
   -------------------------------------- */
 
+  
   function buildPlay(s) {
     s.root.replaceChildren();
 
@@ -1481,14 +1482,25 @@ function createMiniPause(root, onContinue, onExit) {
 
     el(
       "div", "wb-song-title", s.field
-    ).textContent =
-      TRACKS[s.trackIndex].title;
+    ).textContent = TRACKS[s.trackIndex].title;
 
+    // 상단 콤보는 기존 위치 그대로 유지
     s.comboText = el(
       "div", "wb-combo-value", s.field
     );
-
     s.comboText.textContent = "0";
+
+    // 플레이 중 중앙에도 콤보 표시
+    s.centerCombo = el(
+      "div", "wb-center-combo", s.field
+    );
+
+    s.centerCombo.innerHTML =
+      '<span class="wb-center-count">0</span>' +
+      '<span class="wb-center-label">COMBO</span>';
+
+    s.centerComboCount =
+      s.centerCombo.querySelector(".wb-center-count");
 
     const meter = el(
       "div", "wb-meter-outline", s.field
@@ -1497,9 +1509,10 @@ function createMiniPause(root, onContinue, onExit) {
     s.meterFill = el(
       "div", "wb-meter-fill", meter
     );
-
     s.meterFill.style.width = "70%";
 
+    // 검정 판정선 대신 반투명 화살표
+    // 떨어지는 노트의 도착점(HIT_Y)과 정확히 일치
     LANES.forEach((direction, index) => {
       const arrow = el(
         "img", "wb-fixed-arrow", s.field
@@ -1508,16 +1521,8 @@ function createMiniPause(root, onContinue, onExit) {
       arrow.src = img(`arrow-${direction}`);
       arrow.alt = direction;
       arrow.draggable = false;
-
-      arrow.style.left =
-        (index + 0.5) * 25 + "%";
-
-      // 고정 화살표를 게이지 아래로 이동
-      arrow.style.setProperty(
-        "top",
-        "27%",
-        "important"
-      );
+      arrow.style.left = (index + 0.5) * 25 + "%";
+      arrow.style.top = HIT_Y + "%";
     });
 
     s.notesLayer = el(
@@ -1528,6 +1533,7 @@ function createMiniPause(root, onContinue, onExit) {
       "div", "wb-feedback", s.field
     );
 
+    // 기존 모바일 터치 키 유지
     const mobile = el(
       "div", "wb-mobile-keys", s.root
     );
@@ -1538,11 +1544,7 @@ function createMiniPause(root, onContinue, onExit) {
       );
 
       button.type = "button";
-
-      button.setAttribute(
-        "aria-label",
-        direction
-      );
+      button.setAttribute("aria-label", direction);
 
       el(
         "img", "", button
@@ -1552,7 +1554,6 @@ function createMiniPause(root, onContinue, onExit) {
         "pointerdown",
         event => {
           event.preventDefault();
-
           if (s.phase === "play") {
             pressLane(s, index);
           }
@@ -1560,6 +1561,7 @@ function createMiniPause(root, onContinue, onExit) {
       );
     });
   }
+
 
   /* --------------------------------------
      COUNTDOWN
@@ -1853,6 +1855,44 @@ function createMiniPause(root, onContinue, onExit) {
     s.feedback.classList.add("wb-pop");
   }
 
+  
+  // PERFECT일 때 맞힌 방향의 화살표에서 반짝임
+  function showWishBeatSparkle(s, lane) {
+    if (!s.field || !s.field.isConnected) return;
+
+    const offsets = [
+      [-30, -14], [-22, -36], [-8, -55],
+      [10, -49], [29, -29], [34, -4],
+      [0, -20], [-33, -49]
+    ];
+
+    const colors = [
+      "#FFFFFF", "#FFE894",
+      "#FFB5D4", "#D5FFF1"
+    ];
+
+    offsets.forEach(([dx, dy], index) => {
+      const star = el(
+        "span", "wb-perfect-particle", s.field
+      );
+
+      star.textContent = "✦";
+      star.style.left = (lane + 0.5) * 25 + "%";
+      star.style.top = HIT_Y + "%";
+      star.style.color = colors[index % colors.length];
+      star.style.fontSize =
+        index % 2 === 0 ? "18px" : "12px";
+      star.style.setProperty("--dx", dx + "px");
+      star.style.setProperty("--dy", dy + "px");
+
+      star.addEventListener(
+        "animationend",
+        () => star.remove(),
+        { once: true }
+      );
+    });
+  }
+
   function judge(s, note, grade) {
     if (
       current !== s ||
@@ -1878,6 +1918,7 @@ function createMiniPause(root, onContinue, onExit) {
       if (grade === "PERFECT") {
         s.perfect++;
         s.gauge += 3;
+        showWishBeatSparkle(s, note.lane);
       } else if (grade === "GREAT") {
         s.great++;
         s.gauge += 2;
@@ -1887,8 +1928,26 @@ function createMiniPause(root, onContinue, onExit) {
       }
     }
 
-    s.comboText.textContent =
-      String(s.combo);
+    // 상단 콤보는 계속 갱신
+    s.comboText.textContent = String(s.combo);
+
+    // 중앙 콤보도 함께 갱신
+    s.centerComboCount.textContent = String(s.combo);
+    s.centerCombo.classList.toggle(
+      "wb-combo-visible",
+      s.combo > 0
+    );
+
+    s.centerCombo.classList.remove(
+      "wb-combo-bump"
+    );
+
+    if (s.combo > 0) {
+      void s.centerCombo.offsetWidth;
+      s.centerCombo.classList.add(
+        "wb-combo-bump"
+      );
+    }
 
     updateGauge(s);
     feedback(s, grade);
@@ -1897,6 +1956,7 @@ function createMiniPause(root, onContinue, onExit) {
       finishPlay(s, false);
     }
   }
+
 
   /* --------------------------------------
      PRESS LANE

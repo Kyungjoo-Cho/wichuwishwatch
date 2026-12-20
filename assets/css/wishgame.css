@@ -1034,3 +1034,129 @@
   color: #b0a1a8;
   text-align: center;
 }
+
+
+/* ==========================================
+   WISH BEAT - BOTTOM ARROWS / COMBO / PERFECT
+   이 블록을 wishgame.css 맨 아래에 추가
+========================================== */
+
+/* 기존 검정 판정선은 새 배경 PNG에 포함하지 않음.
+   게임 코드도 별도 검정 판정선을 만들지 않음. */
+
+/* 떨어지는 노트가 도착할 반투명 목표 화살표 */
+.wb-play .wb-fixed-arrow {
+  top: 93.6%;
+  opacity: 0.38;
+  filter: none;
+  z-index: 4;
+  pointer-events: none;
+}
+
+/* 낙하 노트는 목표 화살표보다 앞에 표시 */
+.wb-play .wb-notes-layer {
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* 상단 COMBO는 기존 .wb-combo-value 그대로 사용 */
+
+/* 화면 중앙 콤보 */
+.wb-play .wb-center-combo {
+  position: absolute;
+  left: 50%;
+  top: 55%;
+  z-index: 12;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+
+  font-family: "WichuPixel", "WichuKorean", monospace;
+  color: #fff9fa;
+  font-weight: bold;
+  line-height: 1.1;
+  text-align: center;
+  white-space: nowrap;
+
+  text-shadow:
+    2px 2px 0 #b35588,
+    -1px -1px 0 #b35588;
+
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.wb-play .wb-center-combo.wb-combo-visible {
+  opacity: 1;
+}
+
+.wb-play .wb-center-count {
+  font-size: clamp(26px, 9cqw, 44px);
+}
+
+.wb-play .wb-center-label {
+  font-size: clamp(11px, 3.7cqw, 18px);
+}
+
+.wb-play .wb-center-combo.wb-combo-bump {
+  animation: wb-combo-bump 0.18s ease-out;
+}
+
+@keyframes wb-combo-bump {
+  0% {
+    transform: translate(-50%, -50%) scale(1.18);
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+/* PERFECT 시 해당 화살표에서 별 반짝임 */
+.wb-play .wb-perfect-particle {
+  position: absolute;
+  z-index: 20;
+  font-family: monospace;
+  font-weight: bold;
+  line-height: 1;
+  pointer-events: none;
+
+  text-shadow:
+    0 0 4px #ffb5d4,
+    1px 1px 0 #df78a8;
+
+  transform: translate(-50%, -50%);
+  animation: wb-perfect-burst 0.55s ease-out forwards;
+}
+
+@keyframes wb-perfect-burst {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.35);
+  }
+  25% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.2);
+  }
+  100% {
+    opacity: 0;
+    transform:
+      translate(
+        calc(-50% + var(--dx)),
+        calc(-50% + var(--dy))
+      )
+      scale(0.5);
+  }
+}
+
+
+/* WISH BEAT 판정 화살표 위치 */
+
+.wb-play .wb-fixed-arrow {
+  top: 90% !important;
+  opacity: 0.38 !important;
+  filter: none !important;
+}
