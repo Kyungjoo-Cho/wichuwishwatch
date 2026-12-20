@@ -2865,3 +2865,30 @@ button:focus-visible {
     animation: none !important;
   }
 }
+
+
+/* ==========================================
+   MOBILE SHOP / GAME POSITION FIX
+========================================== */
+
+@media (max-width: 700px) {
+
+  /* SHOP 상품 4개를 10px 아래로 */
+  #menuPanel #panelContent.v7-shop-layout
+  .v7-options {
+    transform: translateY(10px) !important;
+  }
+
+  /* BACK은 현재 위치 유지 */
+  #menuPanel #panelContent.v7-shop-layout
+  .v7-options > .v7-action:last-child {
+    transform: translateY(-10px) !important;
+  }
+
+  /* GAME 목록 세로 간격 확대 */
+  #menuPanel .v7-content:has(
+    > .v7-options > .v7-action:nth-child(3):last-child
+  ) > .v7-options {
+    gap: 24px !important;
+  }
+}

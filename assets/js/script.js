@@ -2447,11 +2447,11 @@ function goBackMenu() {
   }
 
   switch (panelPage) {
-    case "menu":
-      if (!canEvolve()) {
-        closeMenu();
-      }
-      break;
+    
+case "menu":
+  closeMenu();
+  break;
+
 
     case "shop":
     case "games":
@@ -2568,7 +2568,32 @@ panelContent.addEventListener(
    PHYSICAL BUTTON A
 ========================================== */
 
+
 buttonA.addEventListener("click", () => {
+
+  // MENU / SHOP / GAME 메뉴가 열려 있으면
+  // A 버튼은 BACK으로 동작
+  if (!menuPanel.hidden) {
+
+    // 진화 진행 중에는 뒤로 가기 방지
+    if (
+      ["evolve", "evolving", "evolve-result"]
+        .includes(panelPage)
+    ) {
+      return;
+    }
+
+    goBackMenu();
+    return;
+  }
+
+  // 미니게임 진행 중에는 캐릭터 이동 방지
+  if (activeGame) return;
+
+  // 일반 ROOM / GARDEN에서는 왼쪽 이동
+  moveWichuInScene(-1);
+});
+
   if (activeGame) return;
 
   if (

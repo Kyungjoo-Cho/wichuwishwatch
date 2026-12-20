@@ -1480,6 +1480,8 @@ function createMiniPause(root, onContinue, onExit) {
     s.field.style.backgroundImage =
       `url("${img("play-bg")}")`;
 
+      s._wbTravelPixels = null;
+
     el(
       "div", "wb-song-title", s.field
     ).textContent = TRACKS[s.trackIndex].title;
@@ -2029,6 +2031,15 @@ function createMiniPause(root, onContinue, onExit) {
     const fallDuration =
       track.fallDuration || APPROACH;
 
+
+    // 화면 높이는 처음에 한 번만 측정
+    if (s._wbTravelPixels === null) {
+      s._wbTravelPixels =
+        s.field.clientHeight *
+        (HIT_Y - TOP_Y) / 100;
+    }
+
+
     for (const note of s.notes) {
       if (note.judged) continue;
 
@@ -2061,16 +2072,21 @@ function createMiniPause(root, onContinue, onExit) {
         arrow.style.left =
           (note.lane + 0.5) * 25 + "%";
 
+        arrow.style.top = TOP_Y + "%";
+
         note.node = arrow;
       }
 
       const fraction =
         1 - remain / fallDuration;
 
-      note.node.style.top =
-        TOP_Y +
-        fraction * (HIT_Y - TOP_Y) +
-        "%";
+      
+      const travel =
+        fraction * s._wbTravelPixels;
+
+      note.node.style.transform =
+        `translate3d(-50%, calc(-50% + ${travel.toFixed(1)}px), 0)`;
+
     }
 
     s.raf = requestAnimationFrame(

@@ -1160,3 +1160,243 @@
   opacity: 0.38 !important;
   filter: none !important;
 }
+
+
+/* ==========================================
+   MOBILE MINI PAUSE SIZE FIX
+========================================== */
+
+@media (max-width: 700px) {
+
+  .ctw-root .wichu-mini-pause,
+  .wb-root .wichu-mini-pause {
+    gap: 8px !important;
+    padding: 12px 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  /* PAUSE 제목 */
+  .wichu-mini-pause > div:first-child {
+    font-size: 22px !important;
+    margin-bottom: 5px !important;
+    line-height: 1.1 !important;
+  }
+
+  /* CONTINUE / EXIT 버튼 */
+  .wichu-mini-pause > button {
+    width: min(60%, 190px) !important;
+
+    height: 40px !important;
+    min-height: 40px !important;
+    max-height: 40px !important;
+
+    flex: 0 0 40px !important;
+
+    padding: 5px 10px !important;
+
+    border-width: 2px !important;
+    border-radius: 999px !important;
+
+    font-size: 12px !important;
+    line-height: 1 !important;
+  }
+}
+
+
+/* ==========================================
+   WISH BEAT - MOBILE SCREEN MODES
+
+   START / SCORE / RESULT = DEVICE
+   SELECT / PLAY = FULLSCREEN
+========================================== */
+
+@media (pointer: coarse) and (max-width: 700px) {
+
+  /* 기본: 다마고치 내부 화면 */
+
+  .wb-root {
+    position: absolute !important;
+    inset: 0 !important;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    z-index: 90 !important;
+    display: block !important;
+
+    background: #fff7fb !important;
+  }
+
+  /* 곡 선택 / 플레이 화면만 전체화면 */
+
+  .wb-root:has(
+    .wb-art-image[src*="wb-select.png"]
+  ),
+  .wb-root:has(.wb-play) {
+    position: fixed !important;
+    inset: 0 !important;
+
+    width: 100vw !important;
+    height: 100dvh !important;
+
+    z-index: 9999 !important;
+    display: block !important;
+  }
+
+  /* 곡 선택 화면 아래 버튼 공간 확보 */
+
+  .wb-root:has(
+    .wb-art-image[src*="wb-select.png"]
+  ) .wb-art-stage {
+    top: 0 !important;
+    bottom: 21% !important;
+    height: 79% !important;
+  }
+
+  /* SCORE 화면은 다마고치 내부에 맞추기 */
+
+  .wb-root .wb-score-compact {
+    transform: none !important;
+  }
+
+  .wb-score-compact > div:first-child {
+    font-size: clamp(15px, 5cqw, 20px) !important;
+  }
+
+  .wb-score-compact > div:nth-child(2) {
+    font-size: clamp(9px, 3cqw, 13px) !important;
+  }
+
+  .wb-score-compact > span {
+    font-size: clamp(10px, 3.5cqw, 15px) !important;
+  }
+
+  .wb-score-compact > div:nth-last-child(2) {
+    font-size: clamp(12px, 4cqw, 17px) !important;
+  }
+
+  .wb-score-compact > div:last-child {
+    font-size: clamp(38px, 13cqw, 55px) !important;
+  }
+}
+
+
+/* ==========================================
+   WISH BEAT SONG SELECT
+   MOBILE A / B / C BUTTONS
+========================================== */
+
+@media (pointer: coarse) and (max-width: 700px) {
+
+  #device:has(
+    .wb-root .wb-art-image[src*="wb-select.png"]
+  ) .device-button {
+    position: fixed !important;
+
+    top: auto !important;
+    right: auto !important;
+    bottom: 4dvh !important;
+
+    width: 66px !important;
+    height: 66px !important;
+
+    aspect-ratio: 1 / 1 !important;
+
+    z-index: 10010 !important;
+
+    border: 2px solid #e6a4be !important;
+    border-radius: 50% !important;
+
+    background:
+      radial-gradient(
+        circle at 35% 25%,
+        #fff8fc 0%,
+        #f9d6e5 46%,
+        #e8a6c3 100%
+      ) !important;
+
+    box-shadow:
+      inset 0 3px 5px #ffffff,
+      0 4px 5px #d8a0b8 !important;
+
+    transform: translateX(-50%) !important;
+
+    cursor: pointer !important;
+  }
+
+  /* A : BACK */
+  #device:has(
+    .wb-root .wb-art-image[src*="wb-select.png"]
+  ) #buttonA {
+    left: 20% !important;
+  }
+
+  /* B : SELECT */
+  #device:has(
+    .wb-root .wb-art-image[src*="wb-select.png"]
+  ) #buttonB {
+    left: 50% !important;
+  }
+
+  /* C : NEXT */
+  #device:has(
+    .wb-root .wb-art-image[src*="wb-select.png"]
+  ) #buttonC {
+    left: 80% !important;
+  }
+
+  /* 버튼 글씨 중앙 */
+  #device:has(
+    .wb-root .wb-art-image[src*="wb-select.png"]
+  ) .wichu-button-label {
+    position: absolute !important;
+
+    left: 50% !important;
+    top: 50% !important;
+
+    width: 100% !important;
+
+    transform:
+      translate(-50%, -50%) !important;
+
+    color: #ffffff !important;
+    font-size: 10px !important;
+
+    text-align: center !important;
+    white-space: nowrap !important;
+  }
+}
+
+
+/* ==========================================
+   WISH BEAT MOBILE PERFORMANCE
+========================================== */
+
+@media (pointer: coarse) and (max-width: 700px) {
+
+  /* 떨어지는 화살표 그림자 제거 */
+  .wb-falling-arrow {
+    filter: none !important;
+    backface-visibility: hidden;
+  }
+
+  /* 고정 화살표 필터 제거 */
+  .wb-fixed-arrow {
+    filter: none !important;
+  }
+
+  /* 곡 선택 하이라이트의 합성 효과 제거 */
+  .wb-select-marker {
+    mix-blend-mode: normal !important;
+  }
+
+  /* 판정 글씨의 그림자 연산 감소 */
+  .wb-feedback {
+    text-shadow: none !important;
+  }
+
+  /* 플레이 영역 내부만 렌더링 */
+  .wb-play {
+    contain: layout paint;
+  }
+}
