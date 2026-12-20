@@ -2564,18 +2564,19 @@ panelContent.addEventListener(
   }
 );
 
+
 /* ==========================================
    PHYSICAL BUTTON A
 ========================================== */
 
-
 buttonA.addEventListener("click", () => {
+  // 미니게임 중에는 게임 자체의 버튼 처리 사용
+  if (activeGame) return;
 
-  // MENU / SHOP / GAME 메뉴가 열려 있으면
-  // A 버튼은 BACK으로 동작
+  // 메뉴가 열려 있을 때 A = BACK
   if (!menuPanel.hidden) {
 
-    // 진화 진행 중에는 뒤로 가기 방지
+    // 진화 애니메이션 / 결과 진행 중에는 유지
     if (
       ["evolve", "evolving", "evolve-result"]
         .includes(panelPage)
@@ -2587,27 +2588,8 @@ buttonA.addEventListener("click", () => {
     return;
   }
 
-  // 미니게임 진행 중에는 캐릭터 이동 방지
-  if (activeGame) return;
-
   // 일반 ROOM / GARDEN에서는 왼쪽 이동
   moveWichuInScene(-1);
-});
-
-  if (activeGame) return;
-
-  if (
-    !menuPanel.hidden &&
-    ["evolve", "evolving", "evolve-result"].includes(panelPage)
-  ) {
-    return;
-  }
-
-  if (!menuPanel.hidden) {
-    goBackMenu();
-  } else {
-    moveWichuInScene(-1);
-  }
 });
 
 /* ==========================================
@@ -2617,7 +2599,10 @@ buttonA.addEventListener("click", () => {
 buttonB.addEventListener("click", () => {
   if (activeGame) return;
 
-  if (!menuPanel.hidden && panelPage === "evolving") {
+  if (
+    !menuPanel.hidden &&
+    panelPage === "evolving"
+  ) {
     return;
   }
 
@@ -2637,7 +2622,8 @@ buttonC.addEventListener("click", () => {
 
   if (
     !menuPanel.hidden &&
-    ["evolve", "evolving", "evolve-result"].includes(panelPage)
+    ["evolve", "evolving", "evolve-result"]
+      .includes(panelPage)
   ) {
     return;
   }
@@ -2650,6 +2636,8 @@ buttonC.addEventListener("click", () => {
 });
 
 menuButton.addEventListener("click", toggleMenu);
+
+
 
 /* ==========================================
    MINIGAME REWARD
